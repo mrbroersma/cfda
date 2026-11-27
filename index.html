@@ -12,9 +12,15 @@
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:17px;line-height:1.55}
   a{color:var(--main)}
   header.top{background:var(--dark);color:#fff}
-  header.top .in{max-width:960px;margin:0 auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-  header.top a{color:#fff;text-decoration:none;font-family:Lexend,Arial,sans-serif;font-weight:600}
-  header.top .crumb{font-size:14px;opacity:.85}
+  header.top .in{max-width:960px;margin:0 auto;padding:12px 16px}
+  nav.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-family:Lexend,Arial,sans-serif;font-size:15px}
+  nav.crumbs li{display:flex;align-items:center;min-width:0}
+  nav.crumbs li+li::before{content:"›";margin:0 10px;opacity:.6;font-size:18px}
+  nav.crumbs a{color:#fff;text-decoration:none;font-weight:600;padding:4px 8px;margin:0 -8px;border-radius:6px}
+  nav.crumbs a:hover{background:rgba(255,255,255,.14)}
+  nav.crumbs li:first-child a{font-weight:700;letter-spacing:.02em}
+  nav.crumbs [aria-current]{color:#fff;opacity:.8;font-weight:400}
+  @media (max-width:560px){nav.crumbs .long{display:none}}
   main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
   h1,h2,h3{font-family:Lexend,Arial,sans-serif;line-height:1.2;margin:0 0 .4em}
   h1{font-size:clamp(26px,5vw,38px);color:var(--dark)}
@@ -62,15 +68,25 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a href="#/">CFDA</a><span class="crumb" id="crumb"></span></div></header>
+<header class="top"><div class="in"><nav class="crumbs" aria-label="You are here"><ol id="crumbs"></ol></nav></div></header>
 <main id="app"></main>
 <footer id="foot"></footer>
 <script src="course.js"></script>
 <script>
 (function () {
   const app = document.getElementById('app');
-  const crumb = document.getElementById('crumb');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // Breadcrumb trail: CFDA › Unit 1: AI Foundations › Lesson 1: Rules or Learning?
+  // Each part is [short label, long label (hidden on small screens), link]. The last part is the current page.
+  function crumbs(parts) {
+    const all = [['CFDA', '', '#/']].concat(parts);
+    document.getElementById('crumbs').innerHTML = all.map((p, i) => {
+      const label = esc(p[0]) + (p[1] ? `<span class="long">: ${esc(p[1])}</span>` : '');
+      return i === all.length - 1 && all.length > 1
+        ? `<li><span aria-current="page">${label}</span></li>`
+        : `<li><a href="${p[2]}">${label}</a></li>`;
+    }).join('');
+  }
   const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key);
 
   function theme(u) {
@@ -80,7 +96,7 @@
   }
 
   function home() {
-    theme(null); crumb.textContent = '';
+    theme(null); crumbs([]);
     document.title = 'CFDA Class Website';
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">${esc(COURSE.school)}</div><h1>${esc(COURSE.title)}</h1>
@@ -93,7 +109,7 @@
   }
 
   function unit(u) {
-    theme(u); crumb.textContent = 'Unit ' + u.n;
+    theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n]]);
     document.title = 'Unit ' + u.n + ': ' + u.title;
     const pill = l => l.status === 'ready' ? '<span class="pill ready">Ready</span>'
       : l.status === 'teacher' ? '<span class="pill teacher">With your teacher</span>' : '<span class="pill soon">Coming soon</span>';
@@ -111,7 +127,7 @@
   }
 
   function lesson(u, l) {
-    theme(u); crumb.textContent = 'Unit ' + u.n + ' · Lesson ' + l.n;
+    theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n], ['Lesson ' + l.n, l.title, '#/u' + u.n + '/l' + l.n]]);
     document.title = 'Lesson ' + l.n + ': ' + l.title;
     const total = (l.plan || []).reduce((a, p) => a + p[1], 0);
     const checks = (l.checks || []).map((c, i) => `
