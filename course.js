@@ -1,0 +1,88 @@
+// ============================================================
+//  CFDA course website data. Edit this file to add lessons.
+// ============================================================
+// SCRIPT_URL: the web app URL from Apps Script (Deploy > Manage deployments).
+// Every "Start" button opens  SCRIPT_URL + "?a=" + key  (keys match the Registry sheet).
+const SCRIPT_URL = 'PASTE_WEB_APP_URL';
+
+const COURSE = {
+  title: 'Computing Foundations for a Digital Age',
+  school: 'DeMotte Christian School',
+  units: [
+    {
+      n: 1,
+      title: 'AI Foundations',
+      question: 'How does AI “think,” and when should we trust it?',
+      colors: { main: '#5B3FA0', light: '#EEE8F8', dark: '#1F2A44' },
+      blurb: 'Find out how AI actually learns, build and break an AI of your own, audit Gemini, and decide for yourself when AI can be trusted.',
+      project: {
+        key: 'u1project',
+        title: 'AI Field Test Project Guide',
+        text: 'One shared file for your whole group. One person clicks first and types in teammates’ emails. After that, teammates click the same button to open the group’s file.'
+      },
+      lessons: [
+        {
+          n: 1, title: 'Rules or Learning?', key: 'u1l1', status: 'ready',
+          q: 'How does a computer know anything at all?',
+          plan: [
+            ['Warm-up: AI or Not?', 3], ['Read This First + Key Words', 5], ['Part 1: Write the Rules', 10],
+            ['Part 2: You Are the AI (Blorp and Zib)', 10], ['Part 3: Sort It Out', 5],
+            ['Part 4: What I Believe About AI (on your own)', 6], ['Wrap Up', 3]
+          ],
+          checks: [
+            {
+              label: 'Check: Blorp', when: 'after Question 3',
+              html: '<p><b>The pattern: Blorps are round.</b></p>' +
+                '<table><tr><th>Item</th><th>Answer</th></tr>' +
+                '<tr><td>plate</td><td>Blorp</td></tr><tr><td>sun</td><td>Blorp</td></tr>' +
+                '<tr><td>dice</td><td>Not</td></tr><tr><td>cookie</td><td>Blorp</td></tr>' +
+                '<tr><td>TV</td><td>Not</td></tr><tr><td>frisbee</td><td>Blorp</td></tr>' +
+                '<tr><td>envelope</td><td>Not</td></tr>' +
+                '<tr><td>egg</td><td>Could go either way. It’s almost round, so a <b>low confidence</b> number was the smart answer.</td></tr></table>'
+            },
+            {
+              label: 'Check: Zib', when: 'after you lock in your Zib labels',
+              html: '<p><b>A Zib is any fruit.</b></p>' +
+                '<table><tr><th>Item</th><th>Answer</th></tr>' +
+                '<tr><td>banana</td><td>Zib</td></tr><tr><td>fire truck</td><td>Not</td></tr>' +
+                '<tr><td>green apple</td><td>Zib</td></tr><tr><td>stop sign</td><td>Not</td></tr></table>' +
+                '<p>Did you say “red things”? You didn’t make a mistake. The <b>examples</b> did. Every Zib you saw happened to be red, ' +
+                'and you never saw a yellow fruit or a red thing that wasn’t a fruit. AI has this exact problem: when the examples are ' +
+                'limited or one-sided, it learns the wrong pattern. Now answer Question 5.</p>'
+            },
+            {
+              label: 'Check: Sort It Out', when: 'after your Part 3 table is finished',
+              html: '<table><tr><th>Technology</th><th>Answer</th><th>Why</th></tr>' +
+                '<tr><td>Calculator</td><td>Rule-based</td><td>Math rules never change. No examples needed.</td></tr>' +
+                '<tr><td>Basic thermostat</td><td>Rule-based</td><td>IF/THEN temperature rules. (Some “smart” thermostats also learn your schedule.)</td></tr>' +
+                '<tr><td>Netflix recommendations</td><td>Learned</td><td>Learns from what millions of people watched.</td></tr>' +
+                '<tr><td>Face ID</td><td>Learned</td><td>Trained on huge numbers of face images.</td></tr>' +
+                '<tr><td>Spell check</td><td>Both</td><td>Classic spell check compares words to a dictionary (rules). Modern autocorrect also learns from typing.</td></tr>' +
+                '<tr><td>Gemini</td><td>Learned</td><td>Learned language patterns from enormous amounts of text.</td></tr></table>'
+            }
+          ],
+          finish: [
+            'Every part of your guide is filled in, including Part 4 on your own.',
+            'All three checks are done, with notes added where you missed something.',
+            'Question 13 (Think about it) is answered.',
+            'Done early? Do the “Done Early?” challenge at the end of your guide.'
+          ]
+        },
+        { n: 2, title: 'How Machines Learn', key: 'u1l2', status: 'soon' },
+        { n: 3, title: 'Bias In, Bias Out', key: 'u1l3', status: 'soon' },
+        { n: 4, title: 'Build It: Train an AI', key: 'u1l4', status: 'soon' },
+        { n: 5, title: 'Break It: Stress-Test Your AI', key: 'u1l5', status: 'soon' },
+        { n: 6, title: 'How Generative AI Works', key: 'u1l6', status: 'soon' },
+        { n: 7, title: 'Talking to Machines', key: 'u1l7', status: 'soon' },
+        { n: 8, title: 'When AI Gets It Wrong', key: 'u1l8', status: 'soon' },
+        { n: 9, title: 'Gemini Audit Workshop', key: 'u1l9', status: 'soon', group: true },
+        { n: 10, title: 'Using AI Responsibly', key: 'u1l10', status: 'soon', q: 'When should I use AI, and when shouldn’t I?' },
+        { n: 11, title: 'Emerging Tech and Tradeoffs', key: 'u1l11', status: 'soon', q: 'Is every new technology worth it?' },
+        { n: 12, title: 'Real Cases: Faces, Fakes and News', key: 'u1l12', status: 'soon', q: 'What happens when AI is used in the real world?' },
+        { n: 13, title: 'AI and the Future of Work', key: 'u1l13', status: 'soon', q: 'Will AI take my future job?' },
+        { n: 14, title: 'Building a Fair Argument', key: 'u1l14', status: 'soon', group: true, q: 'How do I make a case people will trust?' },
+        { n: 15, title: 'Tech on Trial and Our AI Agreement', key: 'u1l15', status: 'teacher', q: 'What did we decide about AI?' }
+      ]
+    }
+  ]
+};
