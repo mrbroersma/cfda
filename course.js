@@ -3,7 +3,7 @@
 // ============================================================
 // SCRIPT_URL: the web app URL from Apps Script (Deploy > Manage deployments).
 // Every "Start" button opens  SCRIPT_URL + "?a=" + key  (keys match the Registry sheet).
-const SCRIPT_URL = 'PASTE_WEB_APP_URL';
+const SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbzv__YIeeyJrUSW5Yn78beNYlgcox66W8vCB1RRMo1jxOm2bwaV1Yr5hqbbHilrqgbO/exec';
 
 const COURSE = {
   title: 'Computing Foundations for a Digital Age',
