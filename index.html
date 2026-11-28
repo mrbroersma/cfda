@@ -87,6 +87,21 @@
   .sem details[open]{border-color:var(--main)}
   .sem details p{margin:0;padding:0 16px 14px 66px}
   @media (max-width:560px){.sem details p{padding-left:16px}}
+  .client .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+  .client .pick button{text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;justify-content:flex-start}
+  .client .pick button:hover,.client .pick button:focus-visible{border-color:var(--main)}
+  .client .pick button b{display:block;color:var(--main)}
+  .confirm{background:#FFF3D6;border:2px solid #E0B44C;border-radius:12px;padding:14px 16px;margin-top:6px}
+  .confirm .btn{margin:6px 8px 0 0}
+  .chead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:var(--light);border-radius:10px;padding:10px 14px}
+  .chead b{color:var(--main)}
+  .linkbtn{background:none;border:0;color:var(--main);text-decoration:underline;cursor:pointer;font:inherit;font-weight:600;padding:4px 0}
+  .exh{margin-top:16px}
+  .exh h4{margin:0 0 6px;font-family:Lexend,Arial,sans-serif;font-size:17px;color:var(--main)}
+  .exh p{margin:6px 0}
+  .msg{background:var(--light);border-left:4px solid var(--main);padding:10px 12px;border-radius:8px;margin:6px 0}
+  .scroll{overflow-x:auto}
+  .scroll.wide table{min-width:720px}
   footer{max-width:960px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
   @media (max-width:560px){.step{gap:10px}.num{flex-basis:32px;height:32px;font-size:15px}.card{padding:16px}}
 </style>
@@ -99,6 +114,7 @@
 <script src="about.js"></script>
 <script src="units/u1.js"></script>
 <script src="units/u2.js"></script>
+<script src="units/u2-cases.js"></script>
 <script src="units/u4.js"></script>
 <script>
 (function () {
@@ -117,6 +133,72 @@
     }).join('');
   }
   const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key);
+
+  // ---- Client case files (Unit 2). Data: COURSE.caseFiles[unit] in units/u2-cases.js ----
+  // Each Chromebook remembers the client a student picked: {n: 3, ok: true}. ok = they confirmed it.
+  const mem = {};
+  const store = {
+    get(k) { try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return mem[k] || null; },
+    set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const cfFor = u => (typeof COURSE.caseFiles === 'object' && COURSE.caseFiles[u.n]) || null;
+  const ckey = u => 'cfda-client-u' + u.n;
+  function clientState(u) {
+    const cf = cfFor(u); let st = null;
+    try { st = JSON.parse(store.get(ckey(u)) || 'null'); } catch (e) {}
+    const c = st && cf.clients.find(x => x.n === st.n);
+    return c ? { c, ok: !!st.ok } : null;
+  }
+  const cname = c => '#' + c.n + ' ' + c.card;
+  function exhibitHtml(cf, c, id) {
+    if (id === 'catalog') return `<div class="exh"><h4>Computer Catalog</h4><div class="scroll wide">${cf.catalog}</div></div>`;
+    const e = c.exhibits.find(x => x.id === id);
+    return e ? `<div class="exh"><h4>Exhibit ${e.id} · ${esc(e.title)}</h4><div class="scroll">${e.html}</div></div>` : '';
+  }
+  // The client box: a picker, then a confirm step, then the client's exhibits.
+  function clientBox(u, ids, opts) {
+    const cf = cfFor(u); if (!cf) return '';
+    const st = clientState(u);
+    if (!st) return `
+      <p><b>Pick the client number your teacher gave your group.</b> Not sure? Ask before you click.</p>
+      <div class="pick">${cf.clients.map(c => `<button type="button" data-cpick="${c.n}" data-u="${u.n}"><b>#${c.n} ${esc(c.card)}</b><span class="small">${esc(c.budget)} · ${esc(c.about)}</span></button>`).join('')}</div>`;
+    if (!st.ok) return `
+      <div class="confirm"><p>You picked <b>${esc(cname(st.c))}</b> (${esc(st.c.budget)}).</p>
+        <p><b>Is this the client your teacher gave your group?</b> It should match the client at the top of your Project Guide.</p>
+        <button class="btn" type="button" data-cconfirm="1" data-u="${u.n}">Yes, that’s our client</button><button class="btn ghost" type="button" data-creset="1" data-u="${u.n}">Pick again</button></div>`;
+    const c = st.c;
+    return `
+      <div class="chead"><span>Your client: <b>${esc(cname(c))}</b> · ${esc(c.budget)}</span>
+        <button class="linkbtn" type="button" data-creset="1" data-u="${u.n}">Change client</button></div>
+      ${opts && opts.note ? `<div class="note" style="margin-top:12px">${esc(opts.note)}</div>` : ''}
+      ${ids.map(id => exhibitHtml(cf, c, id)).join('')}
+      ${opts && opts.link ? `<p style="margin-top:14px"><a href="#/u${u.n}/case">Open the whole case file →</a></p>` : ''}`;
+  }
+  function clientCard(u, title, ids, opts) {
+    return `<div class="card client" id="client"><h3>${esc(title)}</h3>${clientBox(u, ids, opts)}</div>`;
+  }
+  function casePage(u) {
+    const cf = cfFor(u);
+    theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n], ['Case file', cf.title, '#/u' + u.n + '/case']]);
+    document.title = 'Unit ' + u.n + ': ' + cf.title;
+    const st = clientState(u);
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Unit ${u.n} · Tech Consultant</div><h1>${esc(cf.title)}</h1>
+      <div class="q">${st && st.ok ? esc(cname(st.c)) : 'Everything your client told you, in one place'}</div></div>
+      <p class="small">${esc(cf.note)}</p>
+      ${clientCard(u, 'Your client', st && st.ok ? st.c.exhibits.map(e => e.id).concat('catalog') : [])}
+      <p><a href="#/u${u.n}">← All Unit ${u.n} lessons</a></p>`;
+  }
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-cpick],[data-cconfirm],[data-creset]'); if (!b) return;
+    const u = COURSE.units.find(x => x.n === +b.dataset.u); if (!u) return;
+    if (b.dataset.cpick) store.set(ckey(u), JSON.stringify({ n: +b.dataset.cpick, ok: false }));
+    else if (b.dataset.cconfirm) { const st = clientState(u); if (st) store.set(ckey(u), JSON.stringify({ n: st.c.n, ok: true })); }
+    else store.del(ckey(u));
+    route(true);
+    const box = document.getElementById('client'); if (box) box.scrollIntoView({ block: 'start' });
+  });
 
   // Which lessons the teacher has opened (from the Registry sheet's "Website" tab). null = unknown, treat all as open.
   let OPEN = null;
@@ -202,6 +284,7 @@
         <p class="small">${esc(u.project.text)}</p>
         ${projOpen ? `<a class="btn ghost" href="${startUrl(u.project.key)}" target="_blank" rel="noopener">Open our project guide</a>`
                    : `<span class="locked">Not open yet</span>`}</div></div>` : ''}
+      ${cfFor(u) ? clientCard(u, 'Your client', ['A'], { link: true }) : ''}
       <h2>Lessons</h2>
       <ul class="lessons">${u.lessons.map(l => {
         const inner = `<span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${pill(l)}`;
@@ -244,6 +327,8 @@
         <p class="small">Opens in a new tab. Keep this page open too. You’ll need it to check answers.</p>
         ${gems}
       </div></div>
+      ${(() => { const cf = cfFor(u), ids = cf && cf.lessons[l.n];
+        return ids ? clientCard(u, 'Your client: what you need today', ids, { link: true, note: cf.lessonNotes && cf.lessonNotes[l.n] }) : ''; })()}
 
       ${l.plan ? `<div class="card step"><div class="num">2</div><div>
         <h3>Work through the guide in order</h3>
@@ -282,19 +367,20 @@
     const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
   }
 
-  function route() {
-    const m = location.hash.match(/^#\/u(\d+)(?:\/l(\d+))?/);
+  function route(keepScroll) {
+    const m = location.hash.match(/^#\/u(\d+)(?:\/l(\d+)|\/(case))?/);
     const u = m && COURSE.units.find(x => x.n === +m[1]);
     if (!u) home();
+    else if (m[3] && cfFor(u)) casePage(u);
     else if (m[2]) {
       const l = u.lessons.find(x => x.n === +m[2]);
       l && (statusOf(l) === 'ready' || statusOf(l) === 'teacher') ? lesson(u, l) : unit(u);
     } else unit(u);
-    window.scrollTo(0, 0);
+    if (keepScroll !== true) window.scrollTo(0, 0);
   }
   document.getElementById('foot').textContent = COURSE.title + ' · ' + COURSE.school;
-  window.addEventListener('hashchange', route);
-  loadStatus().then(route);
+  window.addEventListener('hashchange', () => route());
+  loadStatus().then(() => route());
 })();
 </script>
 </body>
