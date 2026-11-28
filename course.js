@@ -3,6 +3,10 @@
 // ============================================================
 // SCRIPT_URL: the web app URL from Apps Script (Deploy > Manage deployments).
 // Every "Start" button opens  SCRIPT_URL + "?a=" + key  (keys match the Registry sheet).
+// STATUS_URL: the published-to-web CSV link for the "Website" tab of the Registry sheet.
+// The open checkboxes in the Registry decide which lessons students can open. Leave '' to ignore it.
+const STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRSXdvPBlBIfMry3wNGGsVJq8RkWG4LZk8OY31bhECisMhRkZ1GZMjp5mND29Ppgbk4iMfMyH4Pw_Iu/pub?gid=873141140&single=true&output=csv';
+
 const SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbzv__YIeeyJrUSW5Yn78beNYlgcox66W8vCB1RRMo1jxOm2bwaV1Yr5hqbbHilrqgbO/exec';
 
 const COURSE = {
