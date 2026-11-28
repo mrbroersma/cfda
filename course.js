@@ -216,9 +216,138 @@ const COURSE = {
             'The Think about it question is answered.'
           ]
         },
-        { n: 12, title: 'Piracy, Creative Commons and the Law', key: 'u4l12', status: 'soon' },
-        { n: 13, title: 'AI-Powered Scams', key: 'u4l13', status: 'soon' },
-        { n: 14, title: 'When Privacy Breaks', key: 'u4l14', status: 'soon' },
+        {
+          n: 12, title: 'Piracy, Creative Commons and the Law', key: 'u4l12', status: 'ready',
+          q: 'Is free ever really free?',
+          plan: [
+            ['Warm-up: Free or Not?', 4], ['Read This First: Free Is Never Free', 5], ['Part 1: License Decoder', 6],
+            ['Part 2: The Creative Commons Hunt (openverse.org)', 9], ['Part 3: Copyright Letter with your group (Project Guide)', 14], ['Wrap Up', 4]
+          ],
+          checks: [
+            {
+              label: 'Check: Free or Not?', when: 'after Read This First',
+              html: '<table><tr><th>#</th><th>Answer</th><th>Why</th></tr>' +
+                '<tr><td>1 · Free stream of the big game</td><td>Illegal</td><td>The site doesn’t have the rights to stream it. Sites like this also spread malware and scams.</td></tr>' +
+                '<tr><td>2 · Cracked $70 game</td><td>Illegal</td><td>That’s piracy. Cracked games are one of the most common ways malware spreads.</td></tr>' +
+                '<tr><td>3 · Library streaming app</td><td>Legal</td><td>The library pays for a license so its members can watch.</td></tr>' +
+                '<tr><td>4 · 10-second clip in a review</td><td>Depends (likely legal)</td><td>A short clip used to comment on the movie, for school, is a strong fair use case.</td></tr>' +
+                '<tr><td>5 · Radio song in a business ad</td><td>Illegal</td><td>It’s commercial use. The business would need a license for the song.</td></tr>' +
+                '<tr><td>6 · 1930 Nancy Drew book</td><td>Legal</td><td>Works from 1930 entered the public domain on January 1, 2026.</td></tr></table>'
+            },
+            {
+              label: 'Check: License Decoder', when: 'after the decoder table and Question 1',
+              html: '<table><tr><th>Work</th><th>School slideshow?</th><th>Ad for a shop?</th><th>Edit or remix?</th><th>Credit?</th></tr>' +
+                '<tr><td>A · CC BY</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+                '<tr><td>B · CC BY-NC</td><td>Yes</td><td><b>No</b></td><td>Yes</td><td>Yes</td></tr>' +
+                '<tr><td>C · CC BY-ND</td><td>Yes</td><td>Yes, unedited</td><td><b>No</b></td><td>Yes</td></tr>' +
+                '<tr><td>D · CC0</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Not required (nice to do)</td></tr>' +
+                '<tr><td>E · © All rights reserved</td><td>Maybe (a short clip with commentary may be fair use)</td><td>No</td><td>No</td><td>Credit doesn’t make it legal</td></tr>' +
+                '<tr><td>F · Public domain</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Not required</td></tr></table>' +
+                '<p>The tricky ones are usually <b>C</b> (ND allows selling it, but no edits) and <b>E</b> (it depends on how you use it).</p>'
+            },
+            {
+              label: 'Check: Credit Line', when: 'after your TASL table and Question 2',
+              html: '<p>Everyone’s image is different, so check yours against this list:</p>' +
+                '<table><tr><th>Look for</th><th>Why it matters</th></tr>' +
+                '<tr><td>The license does <b>not</b> include NC</td><td>Dana sells candles, so this is commercial use.</td></tr>' +
+                '<tr><td>All four parts: Title, Author, Source, License</td><td>That’s a complete TASL credit.</td></tr>' +
+                '<tr><td>The license name is copied exactly (like CC BY 4.0)</td><td>Different versions have different rules.</td></tr>' +
+                '<tr><td>If it’s BY-ND, Dana can’t crop it or add text</td><td>ND means no changes.</td></tr></table>' +
+                '<p><b>Example:</b> “Fireplace at the Cabin” by J. Rivera, from Flickr, is licensed under CC BY 2.0.</p>'
+            }
+          ],
+          finish: [
+            'Every part of your guide is filled in, including the TASL table and Question 2.',
+            'All three checks are done, with notes added where you missed something.',
+            'Your group’s Copyright Letter (Project Guide Part 6, Step 2) is 150 to 250 words.',
+            'The Think about it question and the exit ticket (Question 3) are answered.'
+          ]
+        },
+        {
+          n: 13, title: 'AI-Powered Scams', key: 'u4l13', status: 'ready',
+          q: 'Can you still trust a voice you know?',
+          plan: [
+            ['Warm-up: Make a Guess', 3], ['Read This First: Can You Trust a Voice?', 5], ['Part 1: Real or Scam?', 10],
+            ['Part 2: Pause, Ask, Check (role-play)', 6], ['Part 3: Test the Code Words', 4],
+            ['Part 4: Family Scam Plan with your group (Project Guide)', 10], ['Wrap Up', 5]
+          ],
+          checks: [
+            {
+              label: 'Check: Make a Guess', when: 'after Read This First',
+              html: '<p><b>3 seconds.</b> Researchers found that 3 seconds of someone’s voice was enough for an AI tool to make an 85% match. ' +
+                'Most people guess much higher. Keep your guess in your guide. You’ll come back to it in the exit ticket.</p>'
+            },
+            {
+              label: 'Check: Real or Scam?', when: 'after all 8 cards and Question 3',
+              html: '<table><tr><th>Card</th><th>Answer and clues</th><th>A good verification move</th></tr>' +
+                '<tr><td>A · “Mom” voicemail</td><td><b>Scam.</b> Unknown number, gift cards, “hurry,” “don’t call.”</td><td>Buy nothing. Call Mom on her real number or reach another family member.</td></tr>' +
+                '<tr><td>B · “Coach Reyes” video</td><td><b>Scam (likely deepfake).</b> Mouth doesn’t match, deadline tonight, money to an account, “don’t bother the office.”</td><td>Ask the coach in person or check with the athletics office.</td></tr>' +
+                '<tr><td>C · Sam’s voice message</td><td><b>Real.</b> Normal request, no money, no rush.</td><td>No special check needed (and don’t just hand over answers).</td></tr>' +
+                '<tr><td>D · Basketball star ad</td><td><b>Scam (deepfake).</b> Too good to be true, crypto, one-hour deadline.</td><td>Don’t send anything. Check the player’s real account and report the ad.</td></tr>' +
+                '<tr><td>E · Aunt Mel’s call</td><td><b>Real.</b> Known number, no money, nothing secret.</td><td>None needed.</td></tr>' +
+                '<tr><td>F · “Cousin” needs bail</td><td><b>Scam.</b> Unknown number, “don’t tell anyone,” money, a “lawyer” will call.</td><td>Hang up. Contact your cousin or their parent on a number you already have.</td></tr>' +
+                '<tr><td>G · Classmate video</td><td><b>Likely a deepfake.</b> They deny it, the lighting is off, it’s spreading to hurt someone.</td><td>Don’t share or comment. Tell a trusted adult and report it.</td></tr>' +
+                '<tr><td>H · “Principal” message</td><td><b>Real.</b> Asks for nothing and points you to the official website.</td><td>Check the district website, like it says.</td></tr></table>'
+            },
+            {
+              label: 'Check: Code Words', when: 'after all 6 code words and Question 6',
+              html: '<table><tr><th>Code word</th><th>Rating</th><th>Why</th></tr>' +
+                '<tr><td>Brutus</td><td>👎</td><td>It’s in Marcus’s password note (Exhibit C) and his leaked password.</td></tr>' +
+                '<tr><td>Pepper</td><td>👎</td><td>Rose posted it publicly in a quiz (Exhibit N).</td></tr>' +
+                '<tr><td>Westfield12</td><td>👎</td><td>Jaden’s school and jersey number are in his public photos (Exhibit N).</td></tr>' +
+                '<tr><td>purple waffle submarine</td><td>👍</td><td>Random, easy to remember and not posted anywhere.</td></tr>' +
+                '<tr><td>I love you</td><td>👎</td><td>The scammer said it in the voicemail (Exhibit P). Anyone would say it.</td></tr>' +
+                '<tr><td>Jaden’s birthday</td><td>👎</td><td>Birthdays are easy to find (the FitTrack breach, social media).</td></tr></table>' +
+                '<p><b>Good rules for Question 6:</b> never something posted online; random but easy for everyone to remember; only used when someone asks for money or help.</p>'
+            }
+          ],
+          finish: [
+            'Every part of your guide is filled in, including Questions 4 and 5 from the role-play.',
+            'All three checks are done, with notes added where you missed something.',
+            'Your group answered Questions 6 and 7 (the Family Scam Plan) in the Project Guide.',
+            'The Think about it question and the exit ticket (Question 7) are answered.'
+          ]
+        },
+        {
+          n: 14, title: 'When Privacy Breaks', key: 'u4l14', status: 'ready',
+          q: 'What happens when your information ends up in the wrong hands?',
+          plan: [
+            ['Warm-up: One Post, Three Clues', 3], ['Read This First: When Information Gets Loose', 6], ['Part 1: Footprint Trace', 10],
+            ['Part 2: When It Happens for Real', 9], ['Part 3: Harms map and Project Guide with your group', 12], ['Wrap Up', 2]
+          ],
+          checks: [
+            {
+              label: 'Check: Footprint Trace', when: 'after the footprint table and Questions 2 to 4',
+              html: '<p><b>Warm-up:</b> a stranger knows Theo just turned 15, his first dog’s name (a common security question), and his house number 2217.</p>' +
+                '<table><tr><th>Post</th><th>What a stranger learns</th></tr>' +
+                '<tr><td>1 · Bio</td><td>First name, jersey #4, his school, graduating ’29 (so he’s a freshman), his town.</td></tr>' +
+                '<tr><td>2 · June</td><td>Exactly where he’ll be every Tuesday and Thursday, 6 to 8 p.m.</td></tr>' +
+                '<tr><td>3 · August</td><td>Confirms his school and what it looks like.</td></tr>' +
+                '<tr><td>4 · Mom’s comment</td><td>His last name (Marsh), his mom’s account, his exact birthday (March 9).</td></tr>' +
+                '<tr><td>5 · October</td><td>His street (Oak St). With the house number, his full address.</td></tr>' +
+                '<tr><td>6 · December</td><td>The family is away December 20 to 27, so the house will be empty.</td></tr></table>' +
+                '<p><b>Question 3:</b> the warm-up gives his first pet (Biscuit), and post 4 gives his birthday. ' +
+                '<b>Question 4:</b> a good rewrite keeps the fun and drops one detail, like posting the cruise photo after they get home.</p>'
+            },
+            {
+              label: 'Check: Which Law Applies?', when: 'after the table and Question 5',
+              html: '<table><tr><th>#</th><th>Answer</th><th>Why, or what to do instead</th></tr>' +
+                '<tr><td>1 · Game app sells kids’ voices</td><td>COPPA</td><td>An app for kids under 13 collecting personal information without parent permission.</td></tr>' +
+                '<tr><td>2 · Test scores on the door</td><td>FERPA</td><td>Test scores are school records. A school can’t share them with other families.</td></tr>' +
+                '<tr><td>3 · Credit card in a 10-year-old’s name</td><td>Neither</td><td>It’s identity theft. Freeze the child’s credit with all three bureaus and report it at IdentityTheft.gov.</td></tr>' +
+                '<tr><td>4 · Parents ask for the discipline file</td><td>FERPA</td><td>Until a student turns 18, parents can see their child’s school records.</td></tr>' +
+                '<tr><td>5 · Address posted in a group chat</td><td>Neither</td><td>Report it to the platform and a trusted adult or the school. Threats can be a crime.</td></tr>' +
+                '<tr><td>6 · People-search site lists a teacher</td><td>Neither</td><td>These sites are usually legal. Send an opt-out request, and check back later.</td></tr></table>' +
+                '<p><b>Question 5:</b> COPPA doesn’t really protect Lily. It applies when an app knows a user is under 13, and she said she was 13.</p>'
+            }
+          ],
+          finish: [
+            'Every part of your guide is filled in, including the harms map and Question 6.',
+            'Both checks are done, with notes added where you missed something.',
+            'Your group answered Questions 10 and 11 in the Project Guide.',
+            'The Think about it question is answered.'
+          ]
+        },
         { n: 15, title: 'Security Audit Report', key: 'u4l15', status: 'soon' }
       ]
     }
