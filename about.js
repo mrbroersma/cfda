@@ -1,4 +1,4 @@
-// ABOUT: the "About this course" section at the bottom of the home page.
+// ABOUT: the "About this course" card at the top of the home page, plus the unit lengths and project names in the unit list, and the grading, supplies and AI sections below it.
 // Loaded by index.html after course.js. Text comes from the Course Overview doc in Drive. Edit the words here.
 const ABOUT = {
   intro: [
