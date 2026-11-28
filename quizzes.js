@@ -14,5 +14,10 @@ COURSE.quizzes = {
   3: [
     { key: 'u3quiz1', title: 'Quiz 1: Lessons 1–5', after: 5, form: '' },
     { key: 'u3test', title: 'Unit 3 Test', after: 10, form: '' }
+  ],
+  5: [
+    { key: 'u5quiz1', title: 'Quiz 1: Lessons 1–5', after: 5, form: '' },
+    { key: 'u5quiz2', title: 'Quiz 2: Lessons 6–10', after: 10, form: '' },
+    { key: 'u5test', title: 'Unit 5 Test', after: 15, form: '' }
   ]
 };
