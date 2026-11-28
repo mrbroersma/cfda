@@ -4,7 +4,7 @@
 COURSE.units.push({
   n: 2,
   title: 'How Computers Work',
-  question: 'What is the right computer for this person?',
+  question: 'What is actually inside the box, and how do the parts work together?',
   colors: { main: '#1F5FA8', light: '#E3EDF8', dark: '#1F2A44' },
   blurb: 'See how computers went from filling a room to fitting in your backpack, find out what each part inside does, and work as a tech consultant choosing and setting up the right computer for a real client.',
   project: {
