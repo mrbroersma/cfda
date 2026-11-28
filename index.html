@@ -77,6 +77,8 @@
   details.check[open] summary::after{content:"Close ▴"}
   .gate,.answer{background:#fff;padding:14px 16px;border-top:1px solid #cfe5d6}
   .answer table th{background:var(--ok)}
+  .answer{overflow-x:auto}
+  @media (max-width:560px){.answer table{font-size:14px}.answer th,.answer td{padding:6px}}
   ul.finish{padding-left:0;list-style:none}
   ul.finish li{padding-left:30px;position:relative;margin:8px 0}
   ul.finish li::before{content:"☐";position:absolute;left:4px;color:var(--main);font-size:19px;line-height:1.3}
