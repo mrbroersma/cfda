@@ -89,8 +89,12 @@
 <main id="app"></main>
 <footer id="foot"></footer>
 <script src="course.js"></script>
+<script src="units/u1.js"></script>
+<script src="units/u2.js"></script>
+<script src="units/u4.js"></script>
 <script>
 (function () {
+  COURSE.units.sort((a, b) => a.n - b.n);
   const app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   // Breadcrumb trail: CFDA › Unit 1: AI Foundations › Lesson 1: Rules or Learning?
