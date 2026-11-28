@@ -6,6 +6,11 @@ COURSE.quizzes = {
   2: [
     { key: 'u2quiz1', title: 'Quiz 1: Lessons 1–5', after: 5, form: 'https://docs.google.com/forms/d/e/1FAIpQLSfp1NlqO5mmT6toFa2liL8uannya3G9EcKcMmg35n1lBbqLCg/viewform' }
   ],
+  4: [
+    { key: 'u4quiz1', title: 'Quiz 1: Lessons 1–9', after: 9, form: 'https://docs.google.com/forms/d/1GUa-aDSfNscxRVvMrtL3kZ6TpHkRwTM_OrM9S_qDbrI/viewform' },
+    { key: 'u4quiz2', title: 'Quiz 2: Lessons 11–14', after: 14, form: '' },
+    { key: 'u4test', title: 'Unit 4 Test', after: 15, form: '' }
+  ],
   3: [
     { key: 'u3quiz1', title: 'Quiz 1: Lessons 1–5', after: 5, form: '' },
     { key: 'u3test', title: 'Unit 3 Test', after: 10, form: '' }
