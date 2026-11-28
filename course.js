@@ -18,7 +18,7 @@ const COURSE = {
       project: {
         key: 'u1project',
         title: 'AI Field Test Project Guide',
-        text: 'One shared file for your whole group. One person clicks first and types in teammates’ emails. After that, teammates click the same button to open the group’s file.'
+        text: 'One shared file for your whole group (up to 4 people). One person clicks first and types in up to 3 teammates’ emails. After that, teammates click the same button to open the group’s file.'
       },
       lessons: [
         {
