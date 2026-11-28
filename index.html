@@ -64,6 +64,11 @@
   th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
   th{background:var(--dark);color:#fff;font-weight:600}
   .plan td:last-child{width:110px;white-space:nowrap}
+  .gem{border:2px solid var(--main);background:var(--light);border-radius:12px;padding:14px 16px;margin:14px 0 4px}
+  .gem h4{margin:0 0 4px;font-size:17px;color:var(--main)}
+  .gem p{margin:6px 0}
+  .gem pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #d5d8de;border-radius:8px;padding:10px;font-size:13px;max-height:180px;overflow:auto;font-family:inherit;margin:8px 0}
+  .gem details summary{cursor:pointer;font-weight:600;color:var(--main)}
   details.check{border:2px solid var(--ok);background:var(--okbg);border-radius:12px;margin:10px 0;overflow:hidden}
   details.check summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--ok);list-style:none;display:flex;justify-content:space-between;gap:10px}
   details.check summary::-webkit-details-marker{display:none}
@@ -171,6 +176,16 @@
     theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n], ['Lesson ' + l.n, l.title, '#/u' + u.n + '/l' + l.n]]);
     document.title = 'Lesson ' + l.n + ': ' + l.title;
     const total = (l.plan || []).reduce((a, p) => a + p[1], 0);
+    const gl = typeof GEMS === 'undefined' ? {} : GEMS;
+    const starterBox = (g, k) => `<p class="small">Open <a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a>, start a new chat, copy this, paste it in and press Enter.${g.after ? ' ' + esc(g.after) : ''}</p>
+        <pre id="sp-${k}">${esc(g.starter)}</pre><button class="btn ghost" data-copy="sp-${k}">Copy starter prompt</button>`;
+    const gems = (l.gems || []).filter(k => gl[k]).map(k => { const g = gl[k]; return `
+      <div class="gem"><h4>🤖 Today’s Gem: ${esc(g.name)}</h4><p>${esc(g.what)}</p>
+        ${g.url
+          ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">Open ${esc(g.name)}</a>
+             <details><summary class="small">Gem won’t open?</summary>${starterBox(g, k)}</details>`
+          : `<p><b>No Gem link yet.</b> Use the starter prompt instead. It works the same way.</p>${starterBox(g, k)}`}
+      </div>`; }).join('');
     const checks = (l.checks || []).map((c, i) => `
       <details class="check"><summary>${esc(c.label)} <span class="small" style="font-weight:400;color:var(--muted)">(${esc(c.when)})</span></summary>
         <div class="gate" id="g${i}"><p><b>Stop.</b> Did you write your own answer in your guide first? Checking before you try is skipping the learning.</p>
@@ -189,6 +204,7 @@
           : `<p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>`}
         <a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
         <p class="small">Opens in a new tab. Keep this page open too. You’ll need it to check answers.</p>
+        ${gems}
       </div></div>
 
       ${l.plan ? `<div class="card step"><div class="num">2</div><div>
@@ -210,11 +226,22 @@
         <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
 
       <p><a href="#/u${u.n}">← All Unit ${u.n} lessons</a></p>`;
+    app.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+      const t = document.getElementById(b.dataset.copy).textContent;
+      const done = () => { b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy starter prompt', 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { selectPre(b.dataset.copy); });
+      else selectPre(b.dataset.copy);
+    }));
     app.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
       const i = b.dataset.show;
       document.getElementById('g' + i).hidden = true;
       document.getElementById('a' + i).hidden = false;
     }));
+  }
+
+  function selectPre(id) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById(id));
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
   }
 
   function route() {
