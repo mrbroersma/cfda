@@ -60,6 +60,8 @@
   .pill.soon{background:#eef0f4;color:var(--muted)}
   .pill.teacher{background:#FFF3D6;color:#8a5a00}
   .pill.closed{background:#eef0f4;color:var(--muted)}
+  .pill.quiz{background:var(--light);color:var(--main)}
+  .lessons .quizrow .n{background:var(--main);color:#fff}
   .locked{display:inline-block;background:#eef0f4;color:var(--muted);border-radius:10px;padding:13px 20px;font-weight:700}
   table{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}
   th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
@@ -112,9 +114,11 @@
 <script src="units/u2.js"></script>
 <script src="units/u2-cases.js"></script>
 <script src="units/u3.js"></script>
+<script src="units/u3-cases.js"></script>
 <script src="units/u4.js"></script>
 <script src="units/u5.js"></script>
 <script src="units/u6.js"></script>
+<script src="quizzes.js"></script>
 <script>
 (function () {
   COURSE.units.sort((a, b) => a.n - b.n);
@@ -151,7 +155,7 @@
   }
   const cname = c => '#' + c.n + ' ' + c.card;
   function exhibitHtml(cf, c, id) {
-    if (id === 'catalog') return `<div class="exh"><h4>Computer Catalog</h4><div class="scroll wide">${cf.catalog}</div></div>`;
+    if (id === 'catalog') return `<div class="exh"><h4>${esc(cf.catalogTitle || 'Computer Catalog')}</h4><div class="scroll wide">${cf.catalog}</div></div>`;
     const e = c.exhibits.find(x => x.id === id);
     return e ? `<div class="exh"><h4>Exhibit ${e.id} · ${esc(e.title)}</h4><div class="scroll">${e.html}</div></div>` : '';
   }
@@ -183,7 +187,7 @@
     document.title = 'Unit ' + u.n + ': ' + cf.title;
     const st = clientState(u);
     app.innerHTML = `
-      <div class="hero"><div class="eyebrow">Unit ${u.n} · Tech Consultant</div><h1>${esc(cf.title)}</h1>
+      <div class="hero"><div class="eyebrow">Unit ${u.n} · ${esc(cf.project || 'Tech Consultant')}</div><h1>${esc(cf.title)}</h1>
       <div class="q">${st && st.ok ? esc(cname(st.c)) : 'Everything your client told you, in one place'}</div></div>
       <p class="small">${esc(cf.note)}</p>
       ${clientCard(u, 'Your client', st && st.ok ? st.c.exhibits.map(e => e.id).concat('catalog') : [])}
@@ -262,6 +266,16 @@
         <div class="note">${esc(A.ai)}</div>`;
   }
 
+  // Quizzes and tests (quizzes.js) go in the lesson list right after the lesson in "after".
+  // They open the Google Form directly; the Form's "Accepting responses" switch opens and closes them.
+  function quizRows(u, n) {
+    const qs = (typeof COURSE.quizzes === 'object' && COURSE.quizzes[u.n]) || [];
+    return qs.filter(q => q.after === n).map(q => {
+      const inner = `<span class="n">✎</span><span class="t"><b>${esc(q.title)}</b><span class="small">${q.form ? 'Opens the quiz in a new tab. Work on your own: no AI, notes or other tabs.' : 'Coming soon'}</span></span>${q.form ? '<span class="pill quiz">Quiz</span>' : '<span class="pill soon">Coming soon</span>'}`;
+      return `<li class="quizrow">${q.form ? `<a href="${esc(q.form)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="off">${inner}</span>`}</li>`;
+    }).join('');
+  }
+
   function unit(u) {
     theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n]]);
     document.title = 'Unit ' + u.n + ': ' + u.title;
@@ -286,7 +300,7 @@
       <ul class="lessons">${u.lessons.map(l => {
         const inner = `<span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${pill(l)}`;
         const st = statusOf(l);
-        return `<li>${st === 'soon' || st === 'closed' ? `<span class="off">${inner}</span>` : `<a href="#/u${u.n}/l${l.n}">${inner}</a>`}</li>`;
+        return `<li>${st === 'soon' || st === 'closed' ? `<span class="off">${inner}</span>` : `<a href="#/u${u.n}/l${l.n}">${inner}</a>`}</li>` + quizRows(u, l.n);
       }).join('')}</ul>`;
   }
 
