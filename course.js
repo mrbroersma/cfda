@@ -72,8 +72,64 @@ const COURSE = {
             'Done early? Do the “Done Early?” challenge at the end of your guide.'
           ]
         },
-        { n: 2, title: 'How Machines Learn', key: 'u1l2', status: 'soon' },
-        { n: 3, title: 'Bias In, Bias Out', key: 'u1l3', status: 'soon' },
+        {
+          n: 2, title: 'How Machines Learn', key: 'u1l2', status: 'ready',
+          q: 'What actually happens when an AI “learns”?',
+          plan: [
+            ['Warm-up: Remember Zib?', 3], ['Read This First + Key Words', 5], ['Part 1: Be the Spam Filter', 11],
+            ['Part 2: Score Your Model', 5], ['Part 3: Meet the Memorizer', 3],
+            ['Part 4: Test a Real AI (Quick, Draw!)', 10], ['Wrap Up', 3]
+          ],
+          checks: [
+            {
+              label: 'Check: Test labels', when: 'after all 8 test messages have a label and a confidence number',
+              html: '<table><tr><th>Message</th><th>Correct label</th><th>Why</th></tr>' +
+                '<tr><td>A · WINNER! Claim your FREE prize</td><td>Spam</td><td>All caps, “FREE,” prize, rush.</td></tr>' +
+                '<tr><td>B · Send me the notes from class?</td><td>Not spam</td><td>A normal question from a classmate.</td></tr>' +
+                '<tr><td>C · Library book due tomorrow</td><td>Not spam</td><td>A real reminder. No link, no prize.</td></tr>' +
+                '<tr><td>D · Act fast: 90% off designer shoes</td><td>Spam</td><td>Rush plus a deal that’s too good.</td></tr>' +
+                '<tr><td>E · Congrats on making the team!</td><td>Not spam</td><td><b>Tricky.</b> “Congrats” and “!” look like spam clues, but it’s a real message.</td></tr>' +
+                '<tr><td>F · Netflix payment failed (netf1ix link)</td><td>Spam</td><td><b>Tricky.</b> Sounds official, but the link is misspelled. This is phishing.</td></tr>' +
+                '<tr><td>G · FREE pizza in the cafeteria</td><td>Not spam</td><td><b>Tricky.</b> “FREE” and “first 50” look like spam, but it’s a school announcement.</td></tr>' +
+                '<tr><td>H · Grandma: Happy birthday sweetie!!</td><td>Not spam</td><td>Someone who knows you.</td></tr></table>' +
+                '<p>Most groups get <b>5 or 6 out of 8</b>. Messages E, F and G fool a lot of models, because simple patterns like “has FREE” or “has a link” don’t always work. ' +
+                'Now fill in the scoring table and answer Questions 3 to 5.</p>'
+            }
+          ],
+          finish: [
+            'Every part of your guide is filled in, including the Quick, Draw! table.',
+            'The Test labels check is done and your scoring table is filled in.',
+            'Question 9 (Think about it) is answered.',
+            'Done early? Do the “Done Early?” challenge at the end of your guide.'
+          ]
+        },
+        {
+          n: 3, title: 'Bias In, Bias Out', key: 'u1l3', status: 'ready',
+          q: 'Where do AI mistakes come from?',
+          plan: [
+            ['Warm-up: What Does a Shoe Look Like?', 4], ['Read This First + Key Words', 7], ['Part 1: Dataset Detectives', 14],
+            ['Part 2: Edge Case Hunt (your project)', 10], ['Part 3: Whose Job Is It?', 4], ['Wrap Up', 3]
+          ],
+          checks: [
+            {
+              label: 'Check: Dataset Detectives', when: 'after all four cases and Question 2 are filled in',
+              html: '<p>Your wording can be different. Look for the same big ideas.</p>' +
+                '<table><tr><th>Case</th><th>Who or what is missing</th><th>Who it might fail</th><th>Data that would fix it</th></tr>' +
+                '<tr><td>A · Voice assistant</td><td>Kids, teens, older adults, other regions and accents</td><td>Kids, older adults, people with accents</td><td>Recordings from every age, region and accent</td></tr>' +
+                '<tr><td>B · Skin-check app</td><td>Darker skin (only about 10% of the photos)</td><td>People with darker skin. It might miss a serious problem.</td><td>Many more photos of every skin tone, checked by doctors</td></tr>' +
+                '<tr><td>C · Produce scanner</td><td>Other stores, other lighting, bagged produce</td><td>Shoppers at stores with different lights</td><td>Photos from many stores, lighting and angles</td></tr>' +
+                '<tr><td>D · Pedestrian detector</td><td>Night, rain, snow, fog; narrow streets; wheelchairs, strollers, bikes</td><td>People crossing at night or in bad weather</td><td>Video in every weather and time of day, with all kinds of people</td></tr></table>' +
+                '<p>For Question 2, there’s no single right answer. Many people pick <b>D</b> (someone could be hit by a car) or <b>B</b> (a missed health problem). What matters is your reason.</p>'
+            }
+          ],
+          finish: [
+            'Every part of your guide is filled in, including 6 edge cases with 2 stars.',
+            'The Dataset Detectives check is done, with notes added where you missed something.',
+            'You talked about Questions 6 and 7 with your partner, then each wrote your own answers.',
+            'Question 8 (Think about it) is answered.',
+            'Done early? Do the “Done Early?” challenge at the end of your guide.'
+          ]
+        },
         { n: 4, title: 'Build It: Train an AI', key: 'u1l4', status: 'soon' },
         { n: 5, title: 'Break It: Stress-Test Your AI', key: 'u1l5', status: 'soon' },
         { n: 6, title: 'How Generative AI Works', key: 'u1l6', status: 'soon' },
