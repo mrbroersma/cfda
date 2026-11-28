@@ -348,7 +348,44 @@ const COURSE = {
             'The Think about it question is answered.'
           ]
         },
-        { n: 15, title: 'Security Audit Report', key: 'u4l15', status: 'soon' }
+        {
+          n: 15, title: 'Security Audit Report', key: 'u4l15', status: 'ready',
+          q: 'How safe is my data, and what am I trading for convenience?',
+          plan: [
+            ['Warm-up: Which Sheet Goes on the Fridge?', 4], ['Part 1: Translate the Jargon', 3],
+            ['Part 2: Build the Fridge Sheet with your group', 13], ['Part 3: Rehearse your 1-minute briefing', 4],
+            ['Part 4: Client Briefings (whole class)', 15], ['Part 5: Final Reflection (Project Guide)', 5]
+          ],
+          checks: [
+            {
+              label: 'Check: Which Sheet?', when: 'after Question 1',
+              html: '<p><b>Sheet B</b> is the one that protects the family, even though Sheet A has more information.</p>' +
+                '<table><tr><th>Sheet B</th><th>Sheet A</th></tr>' +
+                '<tr><td>Big text you can read from across the kitchen</td><td>One small paragraph nobody will finish</td></tr>' +
+                '<tr><td>Only 3 steps, so it isn’t overwhelming</td><td>Nine things at once, so the family does nothing</td></tr>' +
+                '<tr><td>Says who does each step (Marcus, Rose, Jaden)</td><td>Never says who should do what</td></tr>' +
+                '<tr><td>Plain words anyone at dinner would say</td><td>Jargon like “endpoints” and “attack surface”</td></tr>' +
+                '<tr><td>Has a short scam plan</td><td>Buries the scam advice in the middle</td></tr></table>' +
+                '<p>Any three of these differences is a strong answer.</p>'
+            },
+            {
+              label: 'Check: Plain Words', when: 'after the jargon table',
+              html: '<p>Your wording will be different. Look for one short line that starts with an action word.</p>' +
+                '<table><tr><th>Consultant says…</th><th>Plain version</th></tr>' +
+                '<tr><td>Enable multi-factor authentication on your email account.</td><td>Turn on the extra login code for your email.</td></tr>' +
+                '<tr><td>Disable remote management and change the router’s default admin credentials.</td><td>Change the Wi-Fi box’s password and turn off remote access.</td></tr>' +
+                '<tr><td>Implement a backup strategy for irreplaceable data.</td><td>Save a second copy of Grandma’s photos somewhere else.</td></tr>' +
+                '<tr><td>Establish a verification protocol for unsolicited calls requesting money.</td><td>If a call asks for money, hang up and call the person back.</td></tr></table>'
+            }
+          ],
+          finish: [
+            'Question 1, the jargon table, the Steal One Idea card (3 groups) and Question 2 are done.',
+            'Both checks are done, with notes added where you missed something.',
+            'Your Fridge Sheet is shared with your teacher, and its link is in Part 7 of the Project Guide.',
+            'Your group answered Question 13 with two exhibits, and you wrote your own Question 14.',
+            'The Think about it question is answered.'
+          ]
+        }
       ]
     }
   ]
