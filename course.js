@@ -143,6 +143,84 @@ const COURSE = {
         { n: 14, title: 'Building a Fair Argument', key: 'u1l14', status: 'soon', group: true, q: 'How do I make a case people will trust?' },
         { n: 15, title: 'Tech on Trial and Our AI Agreement', key: 'u1l15', status: 'teacher', q: 'What did we decide about AI?' }
       ]
+    },
+    {
+      n: 4,
+      title: 'Cybersecurity and Privacy',
+      question: 'How safe is my data, and what am I trading for convenience?',
+      colors: { main: '#B42B2B', light: '#F9E3E1', dark: '#5E1515' },
+      blurb: 'Learn how real attacks work, protect yourself without making your devices impossible to use, find out what companies collect about you, and work as a security consultant for a family whose digital life is a mess.',
+      project: {
+        key: 'u4project',
+        title: 'Security Audit Project Guide',
+        text: 'One shared file for your whole group (up to 4 people). One person clicks first and types in up to 3 teammates’ emails. After that, teammates click the same button to open the group’s file.'
+      },
+      lessons: [
+        { n: 1, title: 'Why Cybersecurity Matters', key: 'u4l1', status: 'soon' },
+        { n: 2, title: 'Phishing and Social Engineering', key: 'u4l2', status: 'soon' },
+        { n: 3, title: 'Malware and Ransomware', key: 'u4l3', status: 'soon' },
+        { n: 4, title: 'Passwords, Passphrases and 2FA', key: 'u4l4', status: 'soon' },
+        { n: 5, title: 'Encryption: Locks and Keys', key: 'u4l5', status: 'soon' },
+        { n: 6, title: 'Security vs. Usability', key: 'u4l6', status: 'soon' },
+        { n: 7, title: 'Privacy vs. Security', key: 'u4l7', status: 'soon' },
+        { n: 8, title: 'What Apps Know About You', key: 'u4l8', status: 'soon' },
+        { n: 9, title: 'Privacy Policies and Permissions', key: 'u4l9', status: 'soon' },
+        { n: 10, title: 'Audit Check-In', key: 'u4l10', status: 'soon' },
+        {
+          n: 11, title: 'Who Owns It?', key: 'u4l11', status: 'ready',
+          q: 'Who owns what you make, and what are you allowed to use?',
+          plan: [
+            ['Warm-up: Who Owns It?', 3], ['Read This First: Four Kinds of Ownership', 6], ['Part 1: Myth or Fact?', 5],
+            ['Part 2: You Be the Judge', 11], ['Part 3: Real Cases', 4],
+            ['Part 4: Project with your group (Case File and Project Guide)', 12], ['Wrap Up', 3]
+          ],
+          checks: [
+            {
+              label: 'Check: Who Owns It?', when: 'after Read This First',
+              html: '<table><tr><th>Thing</th><th>Who owns it</th></tr>' +
+                '<tr><td>The song stuck in your head</td><td>Usually more than one owner. The songwriters own the song itself, and a record label often owns the recording.</td></tr>' +
+                '<tr><td>Your art-class drawing</td><td><b>You do.</b> Copyright is automatic.</td></tr>' +
+                '<tr><td>The check-mark sneaker logo</td><td>The sneaker company. That’s a <b>trademark</b>.</td></tr>' +
+                '<tr><td>A picture made from one sentence in an AI tool</td><td>Probably <b>nobody</b>. Typing a prompt isn’t enough to own it.</td></tr>' +
+                '<tr><td>A game where you throw a ball to catch creatures</td><td>Possibly a company with a <b>patent</b> on how the game works. That’s what you’ll judge in Case 8.</td></tr></table>'
+            },
+            {
+              label: 'Check: Myth or Fact', when: 'after all six rows in Part 1',
+              html: '<table><tr><th>#</th><th>Answer</th><th>Why</th></tr>' +
+                '<tr><td>1 · Less than 10 seconds</td><td>Myth</td><td>There’s no safe number of seconds or words.</td></tr>' +
+                '<tr><td>2 · Giving credit</td><td>Myth</td><td>Credit is polite, but it isn’t permission.</td></tr>' +
+                '<tr><td>3 · Google Images</td><td>Myth</td><td>Search results still belong to the people who made them.</td></tr>' +
+                '<tr><td>4 · Not making money</td><td>Myth</td><td>It helps, but it isn’t automatically fair use. All four questions count.</td></tr>' +
+                '<tr><td>5 · My own work</td><td>Fact</td><td>Copyright starts the moment you create and save it.</td></tr>' +
+                '<tr><td>6 · Parody</td><td>Fact</td><td>Parody can be fair use, but it’s still judged case by case.</td></tr></table>'
+            },
+            {
+              label: 'Check: You Be the Judge', when: 'after all eight cases and Questions 2 and 3',
+              html: '<p>Your one-sentence rulings will be worded differently. Look for the same reasons.</p>' +
+                '<table><tr><th>Case</th><th>Kind</th><th>Ruling</th><th>Why</th></tr>' +
+                '<tr><td>1 · Class project</td><td>Copyright</td><td>OK</td><td>For school, a small piece, only the class sees it, and it doesn’t replace buying the song.</td></tr>' +
+                '<tr><td>2 · Same video, online</td><td>Copyright</td><td>Not OK (or Depends)</td><td>Public and earning ad money. YouTube would likely mute it, block it or take the ad money.</td></tr>' +
+                '<tr><td>3 · Fan art</td><td>Copyright</td><td>Depends</td><td>The company owns the character. Many allow free fan art, but they could ask him to take it down.</td></tr>' +
+                '<tr><td>4 · Fan art for sale</td><td>Copyright / trademark</td><td>Not OK</td><td>Selling it makes money from someone else’s character and competes with official stickers.</td></tr>' +
+                '<tr><td>5 · Logo shirt</td><td>Trademark</td><td>Not OK</td><td>Buyers would think the company made or approved the shirt.</td></tr>' +
+                '<tr><td>6 · The review</td><td>Copyright</td><td>Likely OK</td><td>Commentary and criticism with short clips. It doesn’t replace the movie.</td></tr>' +
+                '<tr><td>7 · The AI picture</td><td>Copyright</td><td>Depends (likely OK to copy)</td><td>A picture from one prompt probably has no copyright, so Jordan likely can’t stop the copying.</td></tr>' +
+                '<tr><td>8 · Copycat game</td><td>Patent</td><td>Depends</td><td>A real case: Nintendo vs. the maker of Palworld in Japan. Patents can cover how a game works.</td></tr></table>' +
+                '<p><b>Question 2:</b> In class it’s for school and only classmates see it. Online with ads, she’s making money from someone else’s song, and anyone can watch it instead of buying the song.</p>'
+            }
+          ],
+          finish: [
+            'Every part of your guide is filled in, including Question 5.',
+            'All three checks are done, with notes added where you missed something.',
+            'Your group finished Part 6, Step 1 and Question 12 in the Project Guide.',
+            'The Think about it question is answered.'
+          ]
+        },
+        { n: 12, title: 'Piracy, Creative Commons and the Law', key: 'u4l12', status: 'soon' },
+        { n: 13, title: 'AI-Powered Scams', key: 'u4l13', status: 'soon' },
+        { n: 14, title: 'When Privacy Breaks', key: 'u4l14', status: 'soon' },
+        { n: 15, title: 'Security Audit Report', key: 'u4l15', status: 'soon' }
+      ]
     }
   ]
 };
