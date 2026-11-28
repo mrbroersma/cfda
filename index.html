@@ -4,15 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CFDA Class Website</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{--main:#5B3FA0;--light:#EEE8F8;--dark:#1F2A44;--ink:#1d2330;--muted:#5d6475;--line:#dfe2ea;--ok:#2E8B57;--okbg:#E8F4EC;--bg:#f6f5fa}
+  :root{--school:#0B1F44;--royal:#0048B0;--main:#0048B0;--light:#E6EEF9;--dark:#0B1F44;--ink:#1d2330;--muted:#5d6475;--line:#dfe2ea;--ok:#2E8B57;--okbg:#E8F4EC;--bg:#f5f7fb}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:17px;line-height:1.55}
   a{color:var(--main)}
-  header.top{background:var(--dark);color:#fff}
-  header.top .in{max-width:960px;margin:0 auto;padding:12px 16px}
+  header.top{background:var(--school);color:#fff;border-bottom:4px solid var(--royal)}
+  header.top .in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:18px;min-height:56px}
+  header.top .logo{display:block;flex:0 0 auto}
+  header.top .logo img{height:38px;width:auto;display:block}
+  header.top .logo[hidden]{display:none}
+  .hero.home{background:linear-gradient(135deg,var(--school) 0%,#123a7a 60%,var(--royal) 100%);display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:28px}
+  .hero.home img{width:260px;max-width:100%;height:auto}
+  .hero.home .words{flex:1;min-width:240px}
+  .hero.home h1{font-size:clamp(24px,4vw,34px)}
+  @media (max-width:560px){header.top .logo img{height:30px}}
   nav.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-family:Lexend,Arial,sans-serif;font-size:15px}
   nav.crumbs li{display:flex;align-items:center;min-width:0}
   nav.crumbs li+li::before{content:"›";margin:0 10px;opacity:.6;font-size:18px}
@@ -68,7 +77,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><nav class="crumbs" aria-label="You are here"><ol id="crumbs"></ol></nav></div></header>
+<header class="top"><div class="in"><a class="logo" id="logo" href="#/" aria-label="CFDA home"><img src="logo-white.svg" alt="DeMotte Christian High School"></a><nav class="crumbs" aria-label="You are here"><ol id="crumbs"></ol></nav></div></header>
 <main id="app"></main>
 <footer id="foot"></footer>
 <script src="course.js"></script>
@@ -90,17 +99,20 @@
   const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key);
 
   function theme(u) {
-    const c = (u && u.colors) || {main:'#5B3FA0', light:'#EEE8F8', dark:'#1F2A44'};
+    // Home uses the school's blues; each unit uses its own color theme.
+    const c = (u && u.colors) || {main:'#0048B0', light:'#E6EEF9', dark:'#0B1F44'};
     const r = document.documentElement.style;
     r.setProperty('--main', c.main); r.setProperty('--light', c.light); r.setProperty('--dark', c.dark);
+    document.getElementById('logo').hidden = !u;   // the home page shows the big logo instead
   }
 
   function home() {
     theme(null); crumbs([]);
     document.title = 'CFDA Class Website';
     app.innerHTML = `
-      <div class="hero"><div class="eyebrow">${esc(COURSE.school)}</div><h1>${esc(COURSE.title)}</h1>
-      <div class="q">Pick your unit, then today’s lesson. Each lesson page tells you exactly what to do.</div></div>
+      <div class="hero home"><img src="logo-white.svg" alt="DeMotte Christian High School">
+      <div class="words"><h1>${esc(COURSE.title)}</h1>
+      <div class="q">Pick your unit, then today’s lesson. Each lesson page tells you exactly what to do.</div></div></div>
       <ul class="lessons">${COURSE.units.map(u => `
         <li><a href="#/u${u.n}"><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
         <span class="small">${esc(u.question)}</span></span></a></li>`).join('')}
