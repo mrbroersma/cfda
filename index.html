@@ -53,6 +53,7 @@
   .lessons .t{flex:1;min-width:0}
   .lessons .t b{display:block}
   .lessons .off{opacity:.6}
+  .units .t b{color:var(--main)}
   .pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
   .pill.ready{background:var(--okbg);color:var(--ok)}
   .pill.soon{background:#eef0f4;color:var(--muted)}
@@ -134,8 +135,8 @@
       <div class="hero home"><img src="logo-white.svg" alt="DeMotte Christian High School">
       <div class="words"><h1>${esc(COURSE.title)}</h1>
       <div class="q">Pick your unit, then today’s lesson. Each lesson page tells you exactly what to do.</div></div></div>
-      <ul class="lessons">${COURSE.units.map(u => `
-        <li><a href="#/u${u.n}"><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
+      <ul class="lessons units">${COURSE.units.map(u => `
+        <li><a href="#/u${u.n}" style="--main:${u.colors.main};--light:${u.colors.light}"><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
         <span class="small">${esc(u.question)}</span></span></a></li>`).join('')}
         <li><span class="off"><span class="n">+</span><span class="t"><b>More units</b><span class="small">Coming soon</span></span></span></li>
       </ul>`;
