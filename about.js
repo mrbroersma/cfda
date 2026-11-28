@@ -17,7 +17,7 @@ const ABOUT = {
       project: 'Network Architect', about: 'Design a computer network for a small business like a coffee shop or a dentist’s office. Draw the network, plan its addresses, explain what happens if the business grows or a part fails, and show how the internet changed that kind of business.' },
     { n: '4', title: 'Cybersecurity and Privacy', length: '3 weeks', question: 'How safe is my data, and what am I trading for convenience?',
       project: 'Security Audit', about: 'Act as security consultants for a fictional family with risky digital habits. Rank their biggest risks, recommend fixes and explain the tradeoffs, figure out what their apps know about them, and explain a copyright problem in a respectful way.' },
-    { n: '5', title: 'Data and Analysis', length: '3 weeks', question: 'What can data tell us, and when does it lie?',
+    { n: '5', title: 'Data and Analysis', length: '3 weeks', question: 'What can data actually tell us, and what can’t it?',
       project: 'Data Detectives', about: 'Ask a real question about student life, survey our school and clean up the messy data you get back. Create charts and report what your data shows, and what it cannot prove.' },
     { n: '6', title: 'Coding with AI', length: '4 weeks', question: 'How do I get a computer, or an AI, to do exactly what I want?',
       project: 'Build a Tool', about: 'Use Gemini to help write a Python program that solves a real problem, such as a quiz game or a grade calculator. Then read it, test it, fix the bugs the AI made, add a feature on your own and demo your tool to the class.' },

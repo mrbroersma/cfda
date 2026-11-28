@@ -115,7 +115,10 @@
 <script src="units/u1.js"></script>
 <script src="units/u2.js"></script>
 <script src="units/u2-cases.js"></script>
+<script src="units/u3.js"></script>
 <script src="units/u4.js"></script>
+<script src="units/u5.js"></script>
+<script src="units/u6.js"></script>
 <script>
 (function () {
   COURSE.units.sort((a, b) => a.n - b.n);
@@ -236,7 +239,6 @@
       <ul class="lessons units">${COURSE.units.map(u => `
         <li><a href="#/u${u.n}" style="--main:${u.colors.main};--light:${u.colors.light}"><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
         <span class="small">${esc(u.question)}</span></span></a></li>`).join('')}
-        <li><span class="off"><span class="n">+</span><span class="t"><b>More units</b><span class="small">Coming soon</span></span></span></li>
       </ul>${aboutHtml()}`;
   }
 
@@ -275,16 +277,18 @@
       closed: '<span class="pill closed">Not open yet</span>',
       soon: '<span class="pill soon">Coming soon</span>'
     })[statusOf(l)];
-    const projOpen = u.project && isOpen(u.project.key);
+    const projSoon = u.project && u.project.status === 'soon';
+    const projOpen = u.project && !projSoon && isOpen(u.project.key);
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">Unit ${u.n}</div><h1>${esc(u.title)}</h1><div class="q">${esc(u.question)}</div></div>
       <p>${esc(u.blurb)}</p>
       ${u.project ? `<div class="card step"><div class="num">★</div><div><h3>Unit project: ${esc(u.project.title)}</h3>
         <p class="small">${esc(u.project.text)}</p>
         ${projOpen ? `<a class="btn ghost" href="${startUrl(u.project.key)}" target="_blank" rel="noopener">Open our project guide</a>`
-                   : `<span class="locked">Not open yet</span>`}</div></div>` : ''}
+                   : `<span class="locked">${projSoon ? 'Coming soon' : 'Not open yet'}</span>`}</div></div>` : ''}
       ${cfFor(u) ? clientCard(u, 'Your client', ['A'], { link: true }) : ''}
       <h2>Lessons</h2>
+      ${u.lessons.length ? '' : '<p class="small">Lessons for this unit will be posted here soon.</p>'}
       <ul class="lessons">${u.lessons.map(l => {
         const inner = `<span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${pill(l)}`;
         const st = statusOf(l);
