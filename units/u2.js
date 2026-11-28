@@ -61,6 +61,52 @@ COURSE.units.push({
         'Keep your client profile handy. You will use it all unit.'
       ]
     },
-    { n: 2, title: 'Inside the Box', key: 'u2l2', status: 'soon' }
+    {
+      n: 2, title: 'Inside the Box', key: 'u2l2', status: 'ready',
+      q: 'What is actually inside a computer?',
+      plan: [
+        ['Warm-up: Guess Before You Know', 4], ['Read This First: Worker, Desk and Cabinet', 5], ['Part 1: Parts Shop (PCPartPicker)', 13],
+        ['Part 2: Match the Task to the Part', 8], ['Part 3: Your Client’s Parts (with your group)', 8], ['Wrap Up', 3]
+      ],
+      checks: [
+        {
+          label: 'Check: Guess Before You Know', when: 'after Read This First',
+          html: '<table><tr><th>#</th><th>Answer</th><th>Why</th></tr>' +
+            '<tr><td>1 · Runs the instructions</td><td><b>A.</b> CPU</td><td>The CPU is the worker. It runs billions of tiny steps every second.</td></tr>' +
+            '<tr><td>2 · Emptied when it shuts off</td><td><b>B.</b> RAM</td><td>RAM is the desk. It is cleared when the power goes off. That’s why unsaved work can disappear.</td></tr>' +
+            '<tr><td>3 · “Storage almost full”</td><td><b>B.</b> The place files are kept</td><td>Storage is the filing cabinet that keeps your files and apps.</td></tr>' +
+            '<tr><td>4 · An output device</td><td><b>C.</b> Speakers</td><td>Output sends information out. A keyboard and a microphone are input.</td></tr></table>' +
+            '<p>Look at your “how sure” numbers. Did you mix up RAM and storage? Most people do at first. Desk = RAM, cabinet = storage.</p>'
+        },
+        {
+          label: 'Check: Parts Shop', when: 'after Question 3',
+          html: '<p>Everyone’s parts and prices are different, because prices change every day. Check your answers against this list:</p>' +
+            '<table><tr><th>Question</th><th>A strong answer…</th></tr>' +
+            '<tr><td>Parts table</td><td>Has a real part name (or card letter) and the price you saw in every row, and says whether your total is over or under your practice budget.</td></tr>' +
+            '<tr><td>1 · Fit warning</td><td>Says what the site warned about, for example that the CPU and motherboard don’t fit together. Parts have to match, so you can’t just buy the best of each.</td></tr>' +
+            '<tr><td>2 · Gemini, then check</td><td>Names one thing Gemini said, what you checked it against (the site’s warning or the Parts Cards rule), and whether it matched. The CPU plugs into a socket on the motherboard, and the socket has to match the CPU. “It was right” alone is not a check.</td></tr>' +
+            '<tr><td>3 · Where the money went</td><td>Any part is fine with a reason. For a video editor, most people move money to the CPU (editing is heavy work) or storage (videos are big files).</td></tr></table>' +
+            '<p><b>Parts Cards example:</b> CPU-B ($120) on Board X ($70), 16 GB RAM ($45) and 512 GB storage ($50) fit together and total $285. CPU-C only works with Board Y.</p>'
+        },
+        {
+          label: 'Check: Match the Task', when: 'after Question 4',
+          html: '<table><tr><th>Task</th><th>Part</th><th>Why</th></tr>' +
+            '<tr><td>30 browser tabs open</td><td>RAM</td><td>Every open tab takes space on the desk.</td></tr>' +
+            '<tr><td>5,000 photos and videos</td><td>Storage</td><td>Files are kept in the filing cabinet.</td></tr>' +
+            '<tr><td>Formula across 100,000 rows</td><td>CPU</td><td>It’s a huge pile of calculations.</td></tr>' +
+            '<tr><td>Video call, document and music at once</td><td>RAM</td><td>Several programs are open together. (CPU works hard too. That counts if you gave a reason.)</td></tr>' +
+            '<tr><td>Saving a two-hour movie</td><td>Storage</td><td>A big file has to be kept.</td></tr>' +
+            '<tr><td>Sorting 50,000 names</td><td>CPU</td><td>Comparing and moving names is calculation.</td></tr></table>' +
+            '<p><b>A strong Question 4:</b> “For 30 tabs the RAM matters most. Each tab takes space on the desk. Storage only matters when I save files, and the CPU only matters when something is calculating.”</p>'
+        }
+      ],
+      finish: [
+        'The warm-up table, the parts table and Questions 1 to 3 are filled in.',
+        'The task table and Question 4 are filled in.',
+        'Your client’s table, Questions 5 and 6, and the Step 2 checklist are done.',
+        'All three checks are done, with notes added where you missed something.',
+        'The Think about it question is answered.'
+      ]
+    }
   ]
 });
