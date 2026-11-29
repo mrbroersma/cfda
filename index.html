@@ -94,7 +94,12 @@
   .chead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:var(--light);border-radius:10px;padding:10px 14px}
   .chead b{color:var(--main)}
   .linkbtn{background:none;border:0;color:var(--main);text-decoration:underline;cursor:pointer;font:inherit;font-weight:600;padding:4px 0}
-  .exh{margin-top:16px}
+  .exh{margin-top:16px;scroll-margin-top:12px}
+  #client{scroll-margin-top:12px}
+  .jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 6px}
+  .jump button{display:flex;gap:8px;align-items:baseline;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink)}
+  .jump button:hover,.jump button:focus-visible{border-color:var(--main)}
+  .jump button b{color:var(--main);flex:none}
   .exh h4{margin:0 0 6px;font-family:Lexend,Arial,sans-serif;font-size:17px;color:var(--main)}
   .exh p{margin:6px 0}
   .msg{background:var(--light);border-left:4px solid var(--main);padding:10px 12px;border-radius:8px;margin:6px 0}
@@ -116,6 +121,7 @@
 <script src="units/u3.js"></script>
 <script src="units/u3-cases.js"></script>
 <script src="units/u4.js"></script>
+<script src="units/u4-cases.js"></script>
 <script src="units/u5.js"></script>
 <script src="units/u6.js"></script>
 <script src="quizzes.js"></script>
@@ -149,15 +155,17 @@
   const ckey = u => 'cfda-client-u' + u.n;
   function clientState(u) {
     const cf = cfFor(u); let st = null;
+    if (cf.single) return { c: cf.clients[0], ok: true };   // one case file for everyone (Unit 4): no picker
     try { st = JSON.parse(store.get(ckey(u)) || 'null'); } catch (e) {}
     const c = st && cf.clients.find(x => x.n === st.n);
     return c ? { c, ok: !!st.ok } : null;
   }
   const cname = c => '#' + c.n + ' ' + c.card;
-  function exhibitHtml(cf, c, id) {
+  function exhibitHtml(cf, c, id, showUsed) {
     if (id === 'catalog') return `<div class="exh"><h4>${esc(cf.catalogTitle || 'Computer Catalog')}</h4><div class="scroll wide">${cf.catalog}</div></div>`;
     const e = c.exhibits.find(x => x.id === id);
-    return e ? `<div class="exh"><h4>Exhibit ${e.id} · ${esc(e.title)}</h4><div class="scroll">${e.html}</div></div>` : '';
+    const used = showUsed && cf.used && cf.used[e && e.id] ? ` <span class="small">· lessons ${esc(cf.used[e.id])}</span>` : '';
+    return e ? `<div class="exh" id="ex-${esc(e.id)}"><h4>${esc(e.label || 'Exhibit ' + e.id + ' · ' + e.title)}${used}</h4><div class="scroll">${e.html}</div></div>` : '';
   }
   // The client box: a picker, then a confirm step, then the client's exhibits.
   function clientBox(u, ids, opts) {
@@ -172,8 +180,8 @@
         <button class="btn" type="button" data-cconfirm="1" data-u="${u.n}">Yes, that’s our client</button><button class="btn ghost" type="button" data-creset="1" data-u="${u.n}">Pick again</button></div>`;
     const c = st.c;
     return `
-      <div class="chead"><span>Your client: <b>${esc(cname(c))}</b> · ${esc(c.budget)}</span>
-        <button class="linkbtn" type="button" data-creset="1" data-u="${u.n}">Change client</button></div>
+      ${cf.single ? '' : `<div class="chead"><span>Your client: <b>${esc(cname(c))}</b> · ${esc(c.budget)}</span>
+        <button class="linkbtn" type="button" data-creset="1" data-u="${u.n}">Change client</button></div>`}
       ${opts && opts.note ? `<div class="note" style="margin-top:12px">${esc(opts.note)}</div>` : ''}
       ${ids.map(id => exhibitHtml(cf, c, id)).join('')}
       ${opts && opts.link ? `<p style="margin-top:14px"><a href="#/u${u.n}/case">Open the whole case file →</a></p>` : ''}`;
@@ -186,6 +194,19 @@
     theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n], ['Case file', cf.title, '#/u' + u.n + '/case']]);
     document.title = 'Unit ' + u.n + ': ' + cf.title;
     const st = clientState(u);
+    if (cf.single) {
+      const ex = cf.clients[0].exhibits;
+      app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Unit ${u.n} · ${esc(cf.project)}</div><h1>${esc(cf.title)}</h1>
+      <div class="q">Everything the family gave your team, in one place</div></div>
+      <div class="card">${cf.intro}<p class="small">${esc(cf.note)}</p></div>
+      <div class="card" id="client"><h3>Jump to an exhibit</h3>
+        <div class="jump">${ex.map(e => `<button type="button" data-jump="ex-${esc(e.id)}"><b>${esc(e.id === 'family' ? 'Family' : e.id)}</b><span>${esc(e.title)}</span></button>`).join('')}</div>
+        ${ex.map(e => exhibitHtml(cf, cf.clients[0], e.id, true) + '<p class="small"><button class="linkbtn" type="button" data-jump="client">↑ Back to the exhibit list</button></p>').join('')}
+        ${cf.catalog ? exhibitHtml(cf, cf.clients[0], 'catalog') : ''}</div>
+      <p><a href="#/u${u.n}">← All Unit ${u.n} lessons</a></p>`;
+      return;
+    }
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">Unit ${u.n} · ${esc(cf.project || 'Tech Consultant')}</div><h1>${esc(cf.title)}</h1>
       <div class="q">${st && st.ok ? esc(cname(st.c)) : 'Everything your client told you, in one place'}</div></div>
@@ -194,6 +215,8 @@
       <p><a href="#/u${u.n}">← All Unit ${u.n} lessons</a></p>`;
   }
   app.addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]');
+    if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     const b = e.target.closest('[data-cpick],[data-cconfirm],[data-creset]'); if (!b) return;
     const u = COURSE.units.find(x => x.n === +b.dataset.u); if (!u) return;
     if (b.dataset.cpick) store.set(ckey(u), JSON.stringify({ n: +b.dataset.cpick, ok: false }));
@@ -294,7 +317,7 @@
         <p class="small">${esc(u.project.text)}</p>
         ${projOpen ? `<a class="btn ghost" href="${startUrl(u.project.key)}" target="_blank" rel="noopener">Open our project guide</a>`
                    : `<span class="locked">${projSoon ? 'Coming soon' : 'Not open yet'}</span>`}</div></div>` : ''}
-      ${cfFor(u) ? clientCard(u, 'Your client', ['A'], { link: true }) : ''}
+      ${cfFor(u) ? clientCard(u, cfFor(u).boxTitle || 'Your client', cfFor(u).unitIds || ['A'], { link: true }) : ''}
       <h2>Lessons</h2>
       ${u.lessons.length ? '' : '<p class="small">Lessons for this unit will be posted here soon.</p>'}
       <ul class="lessons">${u.lessons.map(l => {
@@ -340,7 +363,7 @@
         ${(l.links || []).map(k => `<p style="margin-top:12px"><a class="btn ghost" href="${esc(k[1])}" target="_blank" rel="noopener">${esc(k[0])}</a>${k[2] ? `<br><span class="small">${esc(k[2])}</span>` : ''}</p>`).join('')}
       </div></div>
       ${(() => { const cf = cfFor(u), ids = cf && cf.lessons[l.n];
-        return ids ? clientCard(u, 'Your client: what you need today', ids, { link: true, note: cf.lessonNotes && cf.lessonNotes[l.n] }) : ''; })()}
+        return ids ? clientCard(u, cf.lessonBoxTitle || 'Your client: what you need today', ids, { link: true, note: cf.lessonNotes && cf.lessonNotes[l.n] }) : ''; })()}
 
       ${l.plan ? `<div class="card step"><div class="num">2</div><div>
         <h3>Work through the guide in order</h3>
