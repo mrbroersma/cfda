@@ -322,8 +322,8 @@ COURSE.units.push({
       n: 9, title: 'Gemini Audit Workshop', key: 'u1l9', status: 'ready', group: true,
       q: 'How accurate is Gemini on a topic I know well?',
       plan: [
-        ['Quiz: Lessons 1–8 (on your own)', 10], ['Read This First: How an Audit Works', 5], ['Step 1: Plan Your Audit', 5],
-        ['Steps 2 and 3: Ask, Score, Check', 20], ['Step 4: What’s the Pattern?', 4], ['Wrap Up', 1]
+        ['Read This First: How an Audit Works', 5], ['Step 1: Plan Your Audit', 7],
+        ['Steps 2 and 3: Ask, Score, Check', 25], ['Step 4: What’s the Pattern?', 5], ['Wrap Up', 3]
       ],
       checks: [
         {
@@ -337,7 +337,6 @@ COURSE.units.push({
         }
       ],
       finish: [
-        'You finished the quiz on your own.',
         'Your group’s Project Guide Part 3 table has all 10 questions, both scores and evidence in every row.',
         'Your group answered Project Guide Questions 8 and 9.',
         'You added your own sentence to the Think about it box.'
