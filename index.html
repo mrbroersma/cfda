@@ -337,6 +337,7 @@
         <a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
         <p class="small">Opens in a new tab. Keep this page open too. You’ll need it to check answers.</p>
         ${gems}
+        ${(l.links || []).map(k => `<p style="margin-top:12px"><a class="btn ghost" href="${esc(k[1])}" target="_blank" rel="noopener">${esc(k[0])}</a>${k[2] ? `<br><span class="small">${esc(k[2])}</span>` : ''}</p>`).join('')}
       </div></div>
       ${(() => { const cf = cfFor(u), ids = cf && cf.lessons[l.n];
         return ids ? clientCard(u, 'Your client: what you need today', ids, { link: true, note: cf.lessonNotes && cf.lessonNotes[l.n] }) : ''; })()}
