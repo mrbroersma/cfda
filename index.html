@@ -105,6 +105,31 @@
   .msg{background:var(--light);border-left:4px solid var(--main);padding:10px 12px;border-radius:8px;margin:6px 0}
   .scroll{overflow-x:auto}
   .scroll.wide table{min-width:720px}
+  .xbanner{border-radius:16px;color:#fff;padding:22px 24px;margin-bottom:18px}
+  .xbanner h1{color:#fff;margin:0}.xbanner p{margin:6px 0 0}
+  .xstop{background:#FEF3C7;border:2px solid #D97706;border-radius:12px;padding:14px 18px;font-weight:700;margin:14px 0}
+  .xcheck{list-style:none;margin:0;padding:0}
+  .xcheck li{border-top:1px solid var(--line)}.xcheck li:first-child{border-top:0}
+  .xcheck label{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;cursor:pointer}
+  .xcheck input{width:22px;height:22px;flex:0 0 auto;margin-top:3px;accent-color:var(--dark)}
+  .xcheck .sl{font-weight:700;display:inline-block;min-width:76px}
+  .xcheck .tg{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-left:4px;white-space:nowrap;background:#f7f8fb}
+  .xcheck input:checked ~ span{color:#9aa1ad;text-decoration:line-through}
+  .xclients{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0 14px}
+  .xclients button{font:inherit;font-weight:700;text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;cursor:pointer;color:var(--ink)}
+  .xclients button small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+  .xclients button[aria-pressed="true"]{border-color:var(--dark);background:var(--dark);color:#fff}
+  .xclients button[aria-pressed="true"] small{color:#d6dae3}
+  .xprof h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:0}
+  .xprof ul{margin:6px 0 0;padding-left:22px}
+  .daypill{font-size:12px;color:#fff;border-radius:99px;padding:2px 10px;font-weight:700;white-space:nowrap}
+  .xmsg{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:#f7f8fb;border:1px dashed #9aa1ad;border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .xbudget{font-size:22px;font-weight:700;margin:4px 0}
+  .xtags{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .xtags div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f7f8fb}
+  .xtags b{display:block}
+  .xdays a{border-left:6px solid var(--dc)}
+  .xdays .n{background:var(--dc);color:#fff}
   footer{max-width:960px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
   @media (max-width:560px){.step{gap:10px}.num{flex-basis:32px;height:32px;font-size:15px}.card{padding:16px}}
 </style>
@@ -125,6 +150,7 @@
 <script src="units/u5.js"></script>
 <script src="units/u6.js"></script>
 <script src="quizzes.js"></script>
+<script src="exam.js"></script>
 <script>
 (function () {
   COURSE.units.sort((a, b) => a.n - b.n);
@@ -270,7 +296,7 @@
       <ul class="lessons units">${COURSE.units.map(u => { const i = info(u.n); return `
         <li><a href="#/u${u.n}" style="--main:${u.colors.main};--light:${u.colors.light}"><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
         <span class="small">${esc(u.question)}</span>${u.project || i.length ? `<span class="small proj">${[u.project ? 'Project: ' + (i.project || u.project.title) : '', i.length].filter(Boolean).map(esc).join(' · ')}</span>` : ''}</span></a></li>`; }).join('')}
-        ${extra.map(x => `
+        ${extra.map(x => x.n === '★' && EX ? examRow(x) : `
         <li><div class="row"><span class="n">${esc(x.n)}</span><span class="t"><b>${esc(x.title)}</b>
         <span class="small">${esc(x.question)} ${esc(x.about)}</span><span class="small proj">${esc(x.project)} · ${esc(x.length)}</span></span></div></li>`).join('')}
       </ul>${A ? moreHtml(A) : ''}`;
@@ -402,7 +428,127 @@
     const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
   }
 
+  // ===== Semester exam (exam.js). Opened and closed by the "exam" row in the Registry. =====
+  const EX = typeof COURSE.exam === 'object' ? COURSE.exam : null;
+  const xstore = {
+    get(k) { try { return localStorage.getItem('exam-' + k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem('exam-' + k, v); } catch (e) { /* storage blocked: checkmarks just won't stick */ } }
+  };
+  const TAGNAME = {'🧠': '🧠 Own brain', '🤖': '🤖 Use AI', '🔍': '🔍 Use AI, then check', '✅': '✅ Finish'};
+  const examTheme = () => theme({ colors: { main: EX.dayColors[0], light: '#eef0f4', dark: EX.dayColors[0] } });
+  // The culminating project row on the home page (about.js) links to the exam once exam.js is loaded.
+  function examRow(x) {
+    const open = isOpen(EX.key);
+    const inner = `<span class="n">★</span><span class="t"><b>${esc(x.title)}: ${esc(EX.title.replace(/^Semester Exam: /, ''))}</b>
+        <span class="small">${esc(EX.intro)} ${esc(x.about.replace(/ Details will be shared later in the semester\./, ''))}</span><span class="small proj">${esc(x.project)} · ${esc(x.length)}</span></span>${open ? '' : '<span class="pill closed">Not open yet</span>'}`;
+    return `<li>${open ? `<a href="#/exam" style="--main:${EX.dayColors[0]};--light:#eef0f4">${inner}</a>` : `<div class="row">${inner}</div>`}</li>`;
+  }
+  const xul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  function xpart(c, how) {
+    const [kind, f] = how.split(':');
+    if (kind === 'about') return `<p>${esc(c.who)}</p><p><b>People:</b></p>${xul(c.people)}<p><b>Technology they have now:</b></p>${xul(c.tech)}`;
+    if (kind === 'computer') return `<p class="xbudget">Budget: ${esc(c.budget)}</p><p class="small">${esc(c.budgetNote)}</p><p><b>The computer must be able to:</b></p>${xul(c.computer)}`;
+    if (kind === 'ul') return xul(c[f]);
+    if (kind === 'msg') return `<div class="xmsg">${esc(c[f])}</div><p class="small">This is a practice example. Do not visit any links in it.</p>`;
+    if (kind === 'table') return `<table>${c[f].map((r, i) => `<tr>${r.map(v => i ? `<td>${esc(v)}</td>` : `<th>${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`;
+    return `<p>${esc(c[f])}</p>`;
+  }
+  function xprofile(c, day) {
+    return EX.profile.filter(p => day == null || p[0] === day).map(p => p[0] === 0
+      ? `<div class="card xprof"><h3>${esc(c.name)}: ${esc(p[1])}</h3>${xpart(c, p[2])}</div>`
+      : `<div class="card xprof"><h3>${esc(p[1])} <span class="daypill" style="background:${EX.dayColors[p[0]]}">Day ${p[0]}</span></h3>${xpart(c, p[2])}</div>`).join('');
+  }
+  function xpicker(day) {
+    const cur = xstore.get('client') || '';
+    const c = EX.clients.find(x => x.id === cur);
+    return `<div class="xclients">${EX.clients.map(k => `<button type="button" data-xclient="${k.id}" aria-pressed="${k.id === cur}">${esc(k.name)}<small>${esc(k.kind)}</small></button>`).join('')}</div>
+      ${c ? xprofile(c, day) : '<p class="small">Tap your client above to see their profile.</p>'}`;
+  }
+  function xlinks(keys) {
+    const L = {
+      slides: `<a class="btn" href="${startUrl(EX.key)}" target="_blank" rel="noopener">Open my exam slides</a>`,
+      gem: EX.gem ? `<a class="btn ghost" href="${esc(EX.gem)}" target="_blank" rel="noopener">Open the Exam Gem</a>` : '',
+      ppp: '<a class="btn ghost" href="https://pcpartpicker.com/list/" target="_blank" rel="noopener">PCPartPicker</a>',
+      openverse: '<a class="btn ghost" href="https://openverse.org" target="_blank" rel="noopener">Openverse</a>',
+      commons: '<a class="btn ghost" href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>',
+      sheet: EX.dataSheet ? `<a class="btn ghost" href="${esc(EX.dataSheet)}" target="_blank" rel="noopener">Client data sheet (make a copy)</a>` : ''
+    };
+    return `<div style="display:flex;flex-wrap:wrap;gap:10px">${['slides'].concat(keys || []).map(k => L[k] || '').join('')}</div>`;
+  }
+  function xcrumbs(extra) { crumbs([['Exam', 'Semester exam', '#/exam']].concat(extra || [])); }
+  function examStart() {
+    examTheme(); xcrumbs(); document.title = EX.title;
+    app.innerHTML = `
+      <div class="xbanner" style="background:${EX.dayColors[0]}"><div class="eyebrow">Semester exam</div><h1>${esc(EX.title)}</h1><p>${esc(EX.intro)}</p></div>
+      <div class="xstop">Last 8 minutes of every class: Chromebook closed. You will get a paper checkpoint.</div>
+      <div class="card"><h3 style="margin-top:0">The rules</h3><ul>
+        <li>You work <b>alone</b>, and only <b>during class</b>.</li>
+        <li>Click <b>Open my exam slides</b>. It makes your own copy of the ${EX.slides}-slide template, already shared with your teacher. Click it again any day to get back to the same copy.</li>
+        <li>Each day has its own page below. It lists the slides to finish. Check them off as you go.</li>
+        <li>Every dashed box gets an answer. Replace the words “Type here.”</li>
+        <li>Do not add, delete or move slides.</li>
+        <li>If you miss a day, catch up on those slides and do that day’s paper checkpoint when you come back.</li>
+      </ul>${xlinks()}</div>
+      <div class="card"><h3 style="margin-top:0">The AI tags</h3><p>Every slide has one tag at the top right. Follow it.</p><div class="xtags">
+        <div><b>🧠 Own brain · No AI</b>Your thinking, your words. No Gemini at all.</div>
+        <div><b>🤖 Use AI</b>Use the Exam Gem. Then add a row to the AI Log on Slide ${EX.aiLogSlide}.</div>
+        <div><b>🔍 Use AI, then check it</b>Use the Exam Gem, then prove it with a real website. Log it on Slide ${EX.aiLogSlide}.</div>
+      </div></div>
+      <h2>The five days</h2>
+      <ul class="lessons xdays">${EX.days.map(d => `<li><a href="#/exam/d${d.n}" style="--dc:${EX.dayColors[d.n]}"><span class="n">${d.n}</span><span class="t"><b>Day ${d.n}: ${esc(d.title)}</b><span class="small">${esc(d.goal)}</span></span></a></li>`).join('')}
+        <li><a href="#/exam/clients" style="--dc:${EX.dayColors[0]}"><span class="n">★</span><span class="t"><b>All client profiles</b><span class="small">Everything about your client in one place.</span></span></a></li></ul>
+      <div class="card"><h3 style="margin-top:0">Pick your client</h3><p class="small">Your choice is saved on this Chromebook. Write your client on Slide 1.</p>${xpicker(null)}</div>`;
+  }
+  function examDay(d) {
+    examTheme(); xcrumbs([['Day ' + d.n, d.title, '#/exam/d' + d.n]]); document.title = 'Exam Day ' + d.n;
+    const items = d.tasks.map((t, i) => { const k = 'd' + d.n + '_' + i;
+      return `<li><label><input type="checkbox" data-xkey="${k}" ${xstore.get(k) === '1' ? 'checked' : ''}><span><span class="sl">${t[0] ? 'Slide ' + t[0] : 'Finish'}</span> ${esc(t[1])} <span class="tg">${TAGNAME[t[2]] || esc(t[2])}</span></span></label></li>`; }).join('');
+    const prev = d.n > 1 ? `<a href="#/exam/d${d.n - 1}">← Day ${d.n - 1}</a>` : '<a href="#/exam">← Exam home</a>';
+    const next = d.n < EX.days.length ? `<a href="#/exam/d${d.n + 1}">Day ${d.n + 1} →</a>` : '<a href="#/exam">Exam home →</a>';
+    app.innerHTML = `
+      <div class="xbanner" style="background:${EX.dayColors[d.n]}"><div class="eyebrow">Semester exam · Day ${d.n} of ${EX.days.length}</div><h1>${esc(d.title)}</h1><p>${esc(d.goal)}</p></div>
+      <div class="card"><h3 style="margin-top:0">Today’s slides</h3><ul class="xcheck" data-day="${d.n}">${items}</ul><p id="xprog" style="font-weight:700;margin:8px 0 0"></p></div>
+      <div class="card"><h3 style="margin-top:0">Links for today</h3>${xlinks(d.links)}</div>
+      <div class="xstop">Used AI today? Add a row to the AI Log (Slide ${EX.aiLogSlide}) before class ends.<br>Last 8 minutes: Chromebook closed, paper checkpoint.</div>
+      <h2>Your client: what you need today</h2>${xpicker(d.n)}
+      <p style="display:flex;justify-content:space-between">${prev}${next}</p>`;
+    xprog();
+  }
+  function xprog() {
+    const boxes = [...app.querySelectorAll('.xcheck input')], el = document.getElementById('xprog');
+    if (!el) return;
+    const done = boxes.filter(b => b.checked).length;
+    el.textContent = done === boxes.length ? 'All done for today. Go back and make your answers stronger.' : done + ' of ' + boxes.length + ' done';
+  }
+  function examClients() {
+    examTheme(); xcrumbs([['Clients', 'All client profiles', '#/exam/clients']]); document.title = 'Exam client profiles';
+    app.innerHTML = `<div class="xbanner" style="background:${EX.dayColors[0]}"><h1>All client profiles</h1><p>Everything about your client in one place.</p></div>${xpicker(null)}<p><a href="#/exam">← Exam home</a></p>`;
+  }
+  function examClosed() {
+    examTheme(); xcrumbs(); document.title = EX.title;
+    app.innerHTML = `<div class="xbanner" style="background:${EX.dayColors[0]}"><h1>${esc(EX.title)}</h1><p>The exam isn’t open yet. Your teacher will open it on Day 1.</p></div><p><a href="#/">← Back to the class website</a></p>`;
+  }
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-xclient]');
+    if (!b) return;
+    xstore.set('client', b.dataset.xclient);
+    route(true);
+  });
+  app.addEventListener('change', e => {
+    const k = e.target.dataset && e.target.dataset.xkey;
+    if (k) { xstore.set(k, e.target.checked ? '1' : '0'); xprog(); }
+  });
+
   function route(keepScroll) {
+    const x = location.hash.match(/^#\/exam(?:\/(d(\d)|clients))?/);
+    if (x && EX) {
+      if (!isOpen(EX.key)) examClosed();
+      else if (x[2]) { const d = EX.days.find(y => y.n === +x[2]); d ? examDay(d) : examStart(); }
+      else if (x[1] === 'clients') examClients();
+      else examStart();
+      if (keepScroll !== true) window.scrollTo(0, 0);
+      return;
+    }
     const m = location.hash.match(/^#\/u(\d+)(?:\/l(\d+)|\/(case))?/);
     const u = m && COURSE.units.find(x => x.n === +m[1]);
     if (!u) home();
