@@ -125,9 +125,9 @@ COURSE.units.push({
       n: 13, title: 'AI-Powered Scams', key: 'u4l13', status: 'ready', gems: ['audit'],
       q: 'Can you still trust a voice you know?',
       plan: [
-        ['Warm-up: Make a Guess', 3], ['Read This First: Can You Trust a Voice?', 5], ['Part 1: Real or Scam?', 10],
+        ['Warm-up: Make a Guess', 3], ['Read This First: Can You Trust a Voice?', 5], ['Part 1: Real or Scam?', 8],
         ['Part 2: Pause, Ask, Check (role-play)', 6], ['Part 3: Test the Code Words', 4],
-        ['Part 4: Family Scam Plan with your group (Project Guide)', 10], ['Wrap Up', 5]
+        ['Part 4: Train Your Own Voice AI (Teachable Machine)', 14], ['Wrap Up', 5]
       ],
       checks: [
         {
@@ -150,20 +150,32 @@ COURSE.units.push({
         {
           label: 'Check: Code Words', when: 'after all 6 code words and Question 6',
           html: '<table><tr><th>Code word</th><th>Rating</th><th>Why</th></tr>' +
-            '<tr><td>Brutus</td><td>👎</td><td>It’s in Marcus’s password note (Exhibit C) and his leaked password.</td></tr>' +
-            '<tr><td>Pepper</td><td>👎</td><td>Rose posted it publicly in a quiz (Exhibit N).</td></tr>' +
-            '<tr><td>Westfield12</td><td>👎</td><td>Jaden’s school and jersey number are in his public photos (Exhibit N).</td></tr>' +
+            '<tr><td>Biscuit (your dog)</td><td>👎</td><td>He’s in half your posts, so anyone who follows you knows his name.</td></tr>' +
+            '<tr><td>Pepper (Grandma’s first pet)</td><td>👎</td><td>She posted it in a public quiz. Those quizzes collect security-question answers.</td></tr>' +
+            '<tr><td>Westfield12</td><td>👎</td><td>Your school and jersey number are easy to find in team photos and posts.</td></tr>' +
             '<tr><td>purple waffle submarine</td><td>👍</td><td>Random, easy to remember and not posted anywhere.</td></tr>' +
-            '<tr><td>I love you</td><td>👎</td><td>The scammer said it in the voicemail (Exhibit P). Anyone would say it.</td></tr>' +
-            '<tr><td>Jaden’s birthday</td><td>👎</td><td>Birthdays are easy to find (the FitTrack breach, social media).</td></tr></table>' +
+            '<tr><td>I love you</td><td>👎</td><td>Anyone would say it, including a scammer on a fake call.</td></tr>' +
+            '<tr><td>Your birthday</td><td>👎</td><td>Birthdays are easy to find on social media and in data breaches.</td></tr></table>' +
             '<p><b>Good rules for Question 6:</b> never something posted online; random but easy for everyone to remember; only used when someone asks for money or help.</p>'
+        },
+        {
+          label: 'Check: Your Voice AI', when: 'after the tests table and Questions 8 and 9',
+          html: '<p>Every model is different, so your results won’t match exactly. Here’s what usually happens:</p>' +
+            '<table><tr><th>Test</th><th>What usually happens</th></tr>' +
+            '<tr><td>Each partner says the phrase normally</td><td>Right most of the time, often with a high score.</td></tr>' +
+            '<tr><td>Whispering</td><td>The score drops or the model guesses wrong. It only learned your normal voice.</td></tr>' +
+            '<tr><td>Copying your partner’s voice</td><td>It sometimes works. The model learned a few sounds, not who you really are.</td></tr>' +
+            '<tr><td>A different phrase</td><td>Often still guesses the right person, but less sure. It learned your voice and your phrase together.</td></tr>' +
+            '<tr><td>Nobody talks</td><td>Background Noise.</td></tr></table>' +
+            '<p><b>Question 8:</b> a voice alone isn’t good proof. A short AI model, or a person doing an impression, can be fooled, and cloning tools are much better than this one. Check another way: a code word, or hang up and call back.</p>' +
+            '<p><b>Question 9:</b> a few seconds of your voice is enough to work with, so think before posting long videos or voice messages publicly, keep accounts private when you can, and have a family code word ready.</p>'
         }
       ],
       finish: [
         'Every part of your guide is filled in, including Questions 4 and 5 from the role-play.',
-        'All three checks are done, with notes added where you missed something.',
-        'Your group answered Questions 6 and 7 (the Family Scam Plan) in the Project Guide.',
-        'The Think about it question and the exit ticket (Question 7) are answered.'
+        'All four checks are done, with notes added where you missed something.',
+        'Your voice model is trained, the tests table is filled in, and Questions 8 and 9 are answered.',
+        'The Think about it question and the exit ticket (Question 10) are answered.'
       ]
     },
     {
