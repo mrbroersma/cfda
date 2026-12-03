@@ -183,7 +183,7 @@ COURSE.units.push({
       q: 'What happens when your information ends up in the wrong hands?',
       plan: [
         ['Warm-up: One Post, Three Clues', 3], ['Read This First: When Information Gets Loose', 6], ['Part 1: Footprint Trace', 10],
-        ['Part 2: When It Happens for Real', 9], ['Part 3: Harms map and Project Guide with your group', 12], ['Wrap Up', 2]
+        ['Part 2: When It Happens for Real', 9], ['Part 3: Privacy Investigator (real websites)', 12], ['Wrap Up', 2]
       ],
       checks: [
         {
@@ -208,13 +208,19 @@ COURSE.units.push({
             '<tr><td>4 · Parents ask for the discipline file</td><td>FERPA</td><td>Until a student turns 18, parents can see their child’s school records.</td></tr>' +
             '<tr><td>5 · Address posted in a group chat</td><td>Neither</td><td>Report it to the platform and a trusted adult or the school. Threats can be a crime.</td></tr>' +
             '<tr><td>6 · People-search site lists a teacher</td><td>Neither</td><td>These sites are usually legal. Send an opt-out request, and check back later.</td></tr></table>' +
-            '<p><b>Question 5:</b> COPPA doesn’t really protect Lily. It applies when an app knows a user is under 13, and she said she was 13.</p>'
+            '<p><b>Question 5:</b> COPPA doesn’t really protect Maya. It applies when an app knows a user is under 13, and she said she was 13.</p>'
+        },
+        {
+          label: 'Check: Privacy Investigator', when: 'after the harms map and Questions 6 to 8',
+          html: '<p><b>Harms map:</b> answers will vary. Good ones tie each harm to a post. Money: his birthday and first pet answer security questions. Safety: practice times and the empty house over break. Reputation and emotional: a stranger or classmate could use any of it to embarrass or scare him.</p>' +
+            '<p><b>Question 6:</b> most browsers come back with a <b>unique</b> (or nearly unique) fingerprint. Without you typing anything, the site can see things like your browser and version, operating system, screen size, time zone, language and fonts. Put together, those can track you even without cookies.</p>' +
+            '<p><b>Question 7:</b> warning signs include calls from debt collectors, being turned down for government benefits, a letter from the IRS, or being turned down for a student loan. Parents can freeze credit for kids under 16; <b>a 16- or 17-year-old can ask for the freeze themselves</b>. It’s free.</p>' +
+            '<p><b>Question 8:</b> the list has <b>750+</b> data brokers. Opt-out steps are usually buried deep in a long privacy policy, and some brokers don’t offer one at all. Cleaning up a digital footprint is slow and never fully done, so the best protection is sharing less in the first place.</p>'
         }
       ],
       finish: [
-        'Every part of your guide is filled in, including the harms map and Question 6.',
-        'Both checks are done, with notes added where you missed something.',
-        'Your group answered Questions 10 and 11 in the Project Guide.',
+        'Every part of your guide is filled in, including the harms map and Questions 6 to 8.',
+        'All three checks are done, with notes added where you missed something.',
         'The Think about it question is answered.'
       ]
     },
