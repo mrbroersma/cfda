@@ -211,15 +211,14 @@ COURSE.units.push({
             '<p><b>Question 5:</b> COPPA doesn’t really protect Maya. It applies when an app knows a user is under 13, and she said she was 13.</p>'
         },
         {
-          label: 'Check: Privacy Investigator', when: 'after the harms map and Questions 6 to 8',
+          label: 'Check: Privacy Investigator', when: 'after the harms map and Questions 6 and 7',
           html: '<p><b>Harms map:</b> answers will vary. Good ones tie each harm to a post. Money: his birthday and first pet answer security questions. Safety: practice times and the empty house over break. Reputation and emotional: a stranger or classmate could use any of it to embarrass or scare him.</p>' +
             '<p><b>Question 6:</b> most browsers come back with a <b>unique</b> (or nearly unique) fingerprint. Without you typing anything, the site can see things like your browser and version, operating system, screen size, time zone, language and fonts. Put together, those can track you even without cookies.</p>' +
-            '<p><b>Question 7:</b> warning signs include calls from debt collectors, being turned down for government benefits, a letter from the IRS, or being turned down for a student loan. Parents can freeze credit for kids under 16; <b>a 16- or 17-year-old can ask for the freeze themselves</b>. It’s free.</p>' +
-            '<p><b>Question 8:</b> the list has <b>750+</b> data brokers. Opt-out steps are usually buried deep in a long privacy policy, and some brokers don’t offer one at all. Cleaning up a digital footprint is slow and never fully done, so the best protection is sharing less in the first place.</p>'
+            '<p><b>Question 7:</b> warning signs include calls from debt collectors, being turned down for government benefits, a letter from the IRS, or being turned down for a student loan. Parents can freeze credit for kids under 16; <b>a 16- or 17-year-old can ask for the freeze themselves</b>. It’s free.</p>'
         }
       ],
       finish: [
-        'Every part of your guide is filled in, including the harms map and Questions 6 to 8.',
+        'Every part of your guide is filled in, including the harms map and Questions 6 and 7.',
         'All three checks are done, with notes added where you missed something.',
         'The Think about it question is answered.'
       ]
