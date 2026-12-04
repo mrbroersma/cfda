@@ -1,6 +1,6 @@
 // Unit 4. Loaded by index.html after course.js. Edit this file to change Unit 4.
 // Shared settings (SCRIPT_URL, STATUS_URL, GEMS) live in course.js.
-// All 15 lessons are self-run. Lessons 1-10 were rebuilt as self-run guides on Nov 28, 2026. Quizzes: quizzes.js.
+// All 18 lessons are self-run (16–18 added Dec 2026 as extra lessons). Lessons 1-10 were rebuilt as self-run guides on Nov 28, 2026. Quizzes: quizzes.js.
 
 COURSE.units.push({
   n: 4,
@@ -258,6 +258,108 @@ COURSE.units.push({
         'Both checks are done, with notes added where you missed something.',
         'Your Fridge Sheet is shared with your teacher, and its link is in Part 7 of the Project Guide.',
         'Your group answered Question 13 with two exhibits, and you wrote your own Question 14.',
+        'The Think about it question is answered.'
+      ]
+    },
+    {
+      n: 16, title: 'Scams That Target Your Money', key: 'u4l16', status: 'ready',
+      q: 'Who would try to scam a teenager, and how?',
+      plan: [
+        ['Warm-up: Would You Take This Job?', 3], ['Read This First: Scams Want Your Money Too', 6], ['Part 1: Scam Lab', 12],
+        ['Part 2: Read the Real Warnings (FTC)', 10], ['Part 3: Warn a Younger Student', 10], ['Wrap Up', 2]
+      ],
+      checks: [
+        {
+          label: 'Check: Scam Lab', when: 'after the Scam Lab table and Questions 2 and 3',
+          html: '<table><tr><th>Message</th><th>Answer and red flags</th><th>What to do</th></tr>' +
+            '<tr><td>A · Rating products</td><td><b>Scam (task scam).</b> Pay to get paid, too good to be true, a stranger out of nowhere.</td><td>Don’t reply. Never pay to get paid. Delete and block.</td></tr>' +
+            '<tr><td>B · Free game coins</td><td><b>Scam.</b> Asks for your login, fake urgency (“before midnight”), too good to be true.</td><td>Close it. Never type your password anywhere but the real game or app.</td></tr>' +
+            '<tr><td>C · Bike overpayment</td><td><b>Scam (overpayment).</b> “Accidental” extra money, send it back with a gift card, hurry.</td><td>Don’t send anything. Tell an adult, and contact the app or bank. The payment will probably bounce.</td></tr>' +
+            '<tr><td>D · Brand ambassador</td><td><b>Scam (advance fee).</b> Pay $40 first to get “free” clothes.</td><td>Don’t pay. Real brands don’t charge you to work with them.</td></tr>' +
+            '<tr><td>E · Pizza shop job</td><td><b>Real.</b> A local business you can visit, its own website, no fee, apply in person.</td><td>Apply in person or on the shop’s real website.</td></tr>' +
+            '<tr><td>F · Game trade</td><td><b>Scam (trade scam).</b> “You go first, I promise” from someone you don’t know.</td><td>Only use the game’s official trade system, or don’t trade.</td></tr>' +
+            '<tr><td>G · Move money for a “cousin”</td><td><b>Scam (money mule).</b> Easy money for moving someone else’s money.</td><td>Say no, block them and tell a trusted adult.</td></tr>' +
+            '<tr><td>H · “Wrong person” payment</td><td><b>Scam.</b> Pressure to send money back yourself. The first payment may be from a stolen card and get pulled back later.</td><td>Don’t send money back. Tell an adult and contact the app’s support. A real sender can cancel it through the app.</td></tr></table>' +
+            '<p><b>Question 2:</b> “pay to get paid” and pressure to hurry show up most. Rushing you means you don’t stop to think or ask someone.</p>' +
+            '<p><b>Question 3:</b> a money mule can get in legal trouble even without knowing the money was stolen. The bank can close your account, and you may have to pay back the full amount.</p>'
+        },
+        {
+          label: 'Check: Real Warnings', when: 'after Questions 4 and 5',
+          html: '<p><b>Question 4:</b> answers depend on the alert you picked. A strong answer names the alert, explains the trick in your own words (for example, a “recruiter” who sends a fake check, or a reshipping “job”) and names a red flag like pay to get paid or a message out of nowhere.</p>' +
+            '<p><b>Question 5:</b> the FTC says a money mule can (1) get in legal trouble even if they didn’t know the money was stolen, (2) have to pay the bank back the full amount if a check turns out to be fake, plus fees, or have their account closed. Money sent with gift cards or wire transfers is almost impossible to get back.</p>' +
+            '<p><b>Part 3 warning:</b> a strong warning has a name a 7th grader gets, how it works, one red flag and what to do, in 60 to 100 words. For Question 7, any honest comparison is fine, including “Gemini made it shorter but changed a fact.”</p>'
+        }
+      ],
+      finish: [
+        'Every part of your guide is filled in, including all 8 messages and your warning.',
+        'Both checks are done, with notes added where you missed something.',
+        'The Think about it question is answered.'
+      ]
+    },
+    {
+      n: 17, title: 'Online Actions, Real Consequences', key: 'u4l17', status: 'ready',
+      q: 'When does a joke online become a crime?',
+      plan: [
+        ['Warm-up: Just a Joke?', 3], ['Read This First: The Internet Isn’t a Joke-Free Zone', 6], ['Part 1: A Real Case', 8],
+        ['Part 2: You Be the Judge', 12], ['Part 3: The Upstander Plan', 10], ['Wrap Up', 2]
+      ],
+      checks: [
+        {
+          label: 'Check: A Real Case', when: 'after Questions 2 and 3',
+          html: '<p><b>Question 2:</b> he (1) posted a threat at all, (2) made a fake account, (3) used a real classmate’s name, (4) used a school Chromebook that could be traced back to him, and (5) did it just to get out of school.</p>' +
+            '<p><b>Question 3:</b> the classmate whose name was used (people thought it was them), students and families who were scared, teachers and staff, police who had to respond, and the student himself and his family, who now face felony charges.</p>'
+        },
+        {
+          label: 'Check: You Be the Judge', when: 'after the table and Question 4',
+          html: '<p>Your ratings don’t have to match exactly. Look for the same kinds of problems.</p>' +
+            '<table><tr><th>#</th><th>What it could break</th><th>Serious?</th><th>A good bystander move</th></tr>' +
+            '<tr><td>1 · Jordan posts from her account</td><td><b>Computer trespass</b> (using an account without permission), plus impersonation and school discipline.</td><td>3–4</td><td>Tell her so she can change her password. Tell Jordan to delete it.</td></tr>' +
+            '<tr><td>2 · Fake teacher account</td><td><b>Impersonation</b>, school discipline, and possibly harassment.</td><td>3–4</td><td>Don’t follow or share it. Report the account and tell a school adult.</td></tr>' +
+            '<tr><td>3 · “Don’t come to school Friday”</td><td>A possible <b>threat</b>. Police and the school have to treat it as real.</td><td><b>5</b></td><td>Don’t forward it to friends. Tell a school adult right away and let them decide.</td></tr>' +
+            '<tr><td>4 · Fake AI picture</td><td>Harassment and school discipline. If the fake picture is sexual, it’s a federal crime under the TAKE IT DOWN Act.</td><td>4–5</td><td>Don’t share it. Report it and tell a trusted adult. Check on the classmate.</td></tr>' +
+            '<tr><td>5 · Posting private messages</td><td>Usually not a crime, but it’s bullying and can bring school discipline. It breaks trust.</td><td>2–3</td><td>Don’t share it. Ask Mia to take it down and support the friend.</td></tr>' +
+            '<tr><td>6 · Private photo of a 15-year-old</td><td>A serious crime. Every forward is a new crime, even between teens.</td><td><b>5</b></td><td>Don’t open, save or forward it. Tell a trusted adult right away and report it. An adult can help with Take It Down.</td></tr></table>'
+        }
+      ],
+      finish: [
+        'Every part of your guide is filled in, including the warm-up ratings and the You Be the Judge table.',
+        'Both checks are done, with notes added where you missed something.',
+        'Your upstander plan has three steps you could really do.',
+        'The Think about it question is answered.'
+      ]
+    },
+    {
+      n: 18, title: 'Hooked by Design', key: 'u4l18', status: 'ready',
+      q: 'Are your apps designed to help you or to hook you?',
+      plan: [
+        ['Warm-up: Make a Guess', 3], ['Read This First: You Are the Product', 6], ['Part 1: Spot the Pattern', 10],
+        ['Part 2: Real Case: Fortnite and the $245 Million Refund', 8], ['Part 3: Audit an App You Use', 8], ['Part 4: Honest Redesign', 6], ['Wrap Up', 2]
+      ],
+      checks: [
+        {
+          label: 'Check: Spot the Pattern', when: 'after the table and Questions 2 and 3',
+          html: '<p><b>Warm-up:</b> <b>46%</b> of U.S. teens said they are online almost constantly (Pew Research Center, 2024). Don’t change your guess.</p>' +
+            '<table><tr><th>Screen</th><th>Trick</th><th>How it gets you</th></tr>' +
+            '<tr><td>A · “Only 2 left!”</td><td><b>Fake urgency</b> and fake scarcity (“14 people are looking” is fake social proof)</td><td>Makes you buy before you think.</td></tr>' +
+            '<tr><td>B · Notifications pop-up</td><td><b>Confirmshaming</b></td><td>Saying no is made to feel bad, and the yes button is bigger.</td></tr>' +
+            '<tr><td>C · Next video in 3 seconds</td><td><b>Infinite scroll and autoplay</b></td><td>There’s never a natural stopping point.</td></tr>' +
+            '<tr><td>D · 87-day streak</td><td><b>Streak</b> (plus fake urgency)</td><td>You open the app to avoid losing something, not because you want to.</td></tr>' +
+            '<tr><td>E · Gem packs</td><td><b>Currency confusion</b></td><td>The item costs more than any one pack, so you buy two and have gems left over.</td></tr>' +
+            '<tr><td>F · Canceling a trial</td><td><b>Hard to cancel</b></td><td>So many steps that people give up and keep paying.</td></tr>' +
+            '<tr><td>G · Mystery crate</td><td><b>Variable rewards</b> (a loot box)</td><td>You never know when the rare one comes, so you keep opening.</td></tr>' +
+            '<tr><td>H · “Rate us” every time</td><td><b>Nagging</b></td><td>There’s no “no” button, so it asks until you give in.</td></tr></table>' +
+            '<p><b>Question 3:</b> any real type from deceptive.design that isn’t in the table, like hidden costs, preselection, disguised ads or sneaking, with what it does.</p>'
+        },
+        {
+          label: 'Check: The Fortnite Case', when: 'after Questions 4 and 5',
+          html: '<p><b>Question 4:</b> any trick with a reason. Many people pick buying with one button and no confirmation, because kids could spend a parent’s money by accident, or locking accounts, because players lost things they had already paid for.</p>' +
+            '<p><b>Question 5:</b> Epic lost $245 million, the trust of players and parents, and its reputation. It also got over a million complaints and had to change how its store works.</p>' +
+            '<p><b>Parts 3 and 4:</b> answers depend on your app. A strong audit uses two real features as evidence, and a strong redesign names the trick, the honest version and what the company gives up (usually some time or money from users).</p>'
+        }
+      ],
+      finish: [
+        'Every part of your guide is filled in, including the app audit and your honest redesign.',
+        'Both checks are done, with notes added where you missed something.',
         'The Think about it question is answered.'
       ]
     }
