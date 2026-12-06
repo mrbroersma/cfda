@@ -79,7 +79,7 @@ COURSE.units.push({
       q: 'Is free ever really free?',
       plan: [
         ['Warm-up: Free or Not?', 4], ['Read This First: Free Is Never Free', 5], ['Part 1: License Decoder', 6],
-        ['Part 2: The Creative Commons Hunt (Wikimedia Commons)', 9], ['Part 3: Copyright Letter with your group (Project Guide)', 14], ['Wrap Up', 4]
+        ['Part 2: The Creative Commons Hunt (Google Images)', 9], ['Part 3: Copyright Letter with your group (Project Guide)', 14], ['Wrap Up', 4]
       ],
       checks: [
         {
@@ -108,6 +108,7 @@ COURSE.units.push({
           html: '<p>Everyone’s image is different, so check yours against this list:</p>' +
             '<table><tr><th>Look for</th><th>Why it matters</th></tr>' +
             '<tr><td>The license does <b>not</b> include NC</td><td>Dana sells candles, so this is commercial use.</td></tr>' +
+            '<tr><td>You found the license on the image’s own page</td><td>Google’s filter can be wrong. The page the image came from is the proof.</td></tr>' +
             '<tr><td>All four parts: Title, Author, Source, License</td><td>That’s a complete TASL credit.</td></tr>' +
             '<tr><td>The license name is copied exactly (like CC BY 4.0)</td><td>Different versions have different rules.</td></tr>' +
             '<tr><td>If it’s BY-ND, Dana can’t crop it or add text</td><td>ND means no changes.</td></tr></table>' +
