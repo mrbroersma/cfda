@@ -18,7 +18,7 @@ COURSE.exam = {
       tasks: [[16,"Data your client collects","🧠"],[17,"How AI could use the data","🔍"],[18,"Smart device pick","🤖"],[19,"Read the privacy policy","🔍"],[20,"Just because we can, should we?","🧠"]] },
     { n: 4, title: "Security and Privacy", goal: "Spot the scam, rank the risks, and recommend fixes with honest tradeoffs.", links: ["gem"],
       tasks: [[22,"Spot the scam","🧠"],[23,"Risk table","🧠"],[24,"Fixes and their tradeoffs","🔍"],[25,"Privacy vs. security","🧠"],[26,"AI-powered scams","🤖"]] },
-    { n: 5, title: "Rights, Recommendations and Reflection", goal: "Use images the right way, give your final advice, finish your AI Log and look back.", links: ["commons"],
+    { n: 5, title: "Rights, Recommendations and Reflection", goal: "Use images the right way, give your final advice, finish your AI Log and look back.", links: ["ccimages"],
       tasks: [[28,"Use images the right way","🧠"],[29,"Where AI can help you","🧠"],[30,"Your top 3","🧠"],[31,"AI Log: make sure every AI use is listed","🧠"],[32,"Reflection","🧠"],[0,"Final check: scroll through all 32 slides. No box still says \"Type here.\"","✅"],[0,"Your slides save by themselves. There is nothing to turn in.","✅"]] }
   ],
   profile: [[0,"About the client","about"],[1,"AI wish","p:aiwish"],[2,"The new computer","computer"],[3,"Data they collect","ul:data"],[3,"Privacy policy to read","p:policy"],[3,"Should we?","p:shouldwe"],[4,"Suspicious message","msg:phish"],[4,"Problems","ul:problems"],[4,"Privacy vs. security","p:pvs"],[5,"Image they need","p:image"]],

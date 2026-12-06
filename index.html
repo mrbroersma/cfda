@@ -471,6 +471,12 @@
       ppp: '<a class="btn ghost" href="https://pcpartpicker.com/list/" target="_blank" rel="noopener">PCPartPicker</a>',
       openverse: '<a class="btn ghost" href="https://openverse.org" target="_blank" rel="noopener">Openverse</a>',
       commons: '<a class="btn ghost" href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>',
+      // Google Images with the Creative Commons usage-rights filter (tbs=il:cl) and SafeSearch on.
+      ccimages: `<form action="https://www.google.com/search" method="get" target="_blank" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%">
+        <input type="hidden" name="udm" value="2"><input type="hidden" name="tbs" value="il:cl"><input type="hidden" name="safe" value="active">
+        <input type="text" name="q" required placeholder="What image? (example: tractor in a cornfield)" aria-label="Image search" style="flex:1;min-width:220px;padding:10px;font:inherit;border:1px solid #9ca3af;border-radius:8px">
+        <button class="btn" type="submit">Search Creative Commons images</button></form>
+        <p class="small" style="width:100%;margin:4px 0 0">This search shows only Creative Commons images. Click an image, then <b>Visit</b> its page to find the title, author and license for your credit. No license on the page? Pick a different image.</p>`,
       sheet: EX.dataSheet ? `<a class="btn ghost" href="${esc(EX.dataSheet)}" target="_blank" rel="noopener">Client data sheet (make a copy)</a>` : ''
     };
     return `<div style="display:flex;flex-wrap:wrap;gap:10px">${['slides'].concat(keys || []).map(k => L[k] || '').join('')}</div>`;
