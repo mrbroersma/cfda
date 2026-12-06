@@ -5,7 +5,7 @@ COURSE.exam = {
   key: "exam",
   title: "Semester Exam: Tech Consultant",
   intro: "You are a tech consultant. Your client needs a technology plan. You have 5 class days.",
-  gem: "https://gemini.google.com/gem/1rSPV_EuWmXjGdL979Y7_nofuklc7j6zY?usp=sharing",
+  gem: "https://gemini.google.com/gem/1zzjJj1UuBxC1sxmwK0sfDEOzrs4Eq9JE?usp=sharing",
   slides: 32,
   aiLogSlide: 31,
   dayColors: ["#1F2937","#2563EB","#047857","#7C3AED","#B91C1C","#C2410C"],
