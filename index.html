@@ -167,7 +167,8 @@
         : `<li><a href="${p[2]}">${label}</a></li>`;
     }).join('');
   }
-  const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key);
+  // In preview (#/preview on a teacher Chromebook), guide buttons open the master; the script checks it's the teacher.
+  const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key) + (preview() ? '&preview=1' : '');
 
   // ---- Client case files (Unit 2). Data: COURSE.caseFiles[unit] in units/u2-cases.js ----
   // Each Chromebook remembers the client a student picked: {n: 3, ok: true}. ok = they confirmed it.
@@ -177,6 +178,8 @@
     set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
     del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
   };
+  // Preview mode: visit #/preview to turn it on or off for this Chromebook. Lessons show before they open.
+  const preview = () => store.get('cfdaPreview') === '1';
   const cfFor = u => (typeof COURSE.caseFiles === 'object' && COURSE.caseFiles[u.n]) || null;
   const ckey = u => 'cfda-client-u' + u.n;
   function clientState(u) {
@@ -254,7 +257,7 @@
 
   // Which lessons the teacher has opened (from the Registry sheet's "Website" tab). null = unknown, treat all as open.
   let OPEN = null;
-  const isOpen = key => !OPEN || OPEN[key] !== false;
+  const isOpen = key => preview() || !OPEN || OPEN[key] !== false;
   // 'soon' (not built yet) > 'closed' (built, but the teacher hasn't opened it) > 'teacher' / 'ready'
   const statusOf = l => l.status === 'soon' ? 'soon' : (isOpen(l.key) ? l.status : 'closed');
   async function loadStatus() {
@@ -548,6 +551,15 @@
   });
 
   function route(keepScroll) {
+    if (location.hash === '#/preview') {
+      preview() ? store.del('cfdaPreview') : store.set('cfdaPreview', '1');
+      location.replace('#/');
+      return;
+    }
+    render(keepScroll);
+    if (preview()) app.insertAdjacentHTML('afterbegin', '<div class="note" style="margin-bottom:16px">Preview mode is on for this Chromebook, so lessons show before they open, and guide buttons open the master instead of making a copy. <a href="#/preview">Turn it off</a></div>');
+  }
+  function render(keepScroll) {
     const x = location.hash.match(/^#\/exam(?:\/(d(\d)|clients))?/);
     if (x && EX) {
       if (!isOpen(EX.key)) examClosed();
