@@ -456,10 +456,19 @@
     if (kind === 'table') return `<table>${c[f].map((r, i) => `<tr>${r.map(v => i ? `<td>${esc(v)}</td>` : `<th>${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`;
     return `<p>${esc(c[f])}</p>`;
   }
-  function xprofile(c, day) {
-    return EX.profile.filter(p => day == null || p[0] === day).map(p => p[0] === 0
+  function xcard(c, p) {
+    return p[0] === 0
       ? `<div class="card xprof"><h3>${esc(c.name)}: ${esc(p[1])}</h3>${xpart(c, p[2])}</div>`
-      : `<div class="card xprof"><h3>${esc(p[1])} <span class="daypill" style="background:${EX.dayColors[p[0]]}">Day ${p[0]}</span></h3>${xpart(c, p[2])}</div>`).join('');
+      : `<div class="card xprof"><h3>${esc(p[1])} <span class="daypill" style="background:${EX.dayColors[p[0]]}">Day ${p[0]}</span></h3>${xpart(c, p[2])}</div>`;
+  }
+  // day == null: the whole profile. A day page: that day's parts first, then the general profile (day 0), then the rest folded away.
+  function xprofile(c, day) {
+    if (day == null) return EX.profile.map(p => xcard(c, p)).join('');
+    const today = EX.profile.filter(p => p[0] === day), general = EX.profile.filter(p => p[0] === 0),
+      rest = EX.profile.filter(p => p[0] !== day && p[0] !== 0);
+    return today.map(p => xcard(c, p)).join('')
+      + `<h2>About your client</h2>` + general.map(p => xcard(c, p)).join('')
+      + (rest.length ? `<details class="card"><summary style="cursor:pointer;font-weight:700">The rest of ${esc(c.name)}'s profile (other days)</summary>${rest.map(p => xcard(c, p)).join('')}</details>` : '');
   }
   function xpicker(day) {
     const cur = xstore.get('client') || '';
