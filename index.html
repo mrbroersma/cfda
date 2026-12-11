@@ -452,6 +452,7 @@
     if (kind === 'about') return `<p>${esc(c.who)}</p><p><b>People:</b></p>${xul(c.people)}<p><b>Technology they have now:</b></p>${xul(c.tech)}`;
     if (kind === 'computer') return `<p class="xbudget">Budget: ${esc(c.budget)}</p><p class="small">${esc(c.budgetNote)}</p><p><b>The computer must be able to:</b></p>${xul(c.computer)}`;
     if (kind === 'ul') return xul(c[f]);
+    if (kind === 'policy') return `<p>${esc(c[f])}</p>${c.policyUrl ? `<p><a class="btn" href="${esc(c.policyUrl)}" target="_blank" rel="noopener">Open the privacy policy</a></p>` : ''}`;
     if (kind === 'msg') return `<div class="xmsg">${esc(c[f])}</div><p class="small">This is a practice example. Do not visit any links in it.</p>`;
     if (kind === 'table') return `<table>${c[f].map((r, i) => `<tr>${r.map(v => i ? `<td>${esc(v)}</td>` : `<th>${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`;
     return `<p>${esc(c[f])}</p>`;
