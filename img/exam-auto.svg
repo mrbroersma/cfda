@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<rect width="1200" height="800" fill="#DCE6F0"/>
+<rect y="560" width="1200" height="240" fill="#6B7280"/>
+<rect y="585" width="1200" height="8" fill="#9CA3AF"/>
+<rect x="80" y="120" width="420" height="300" rx="10" fill="#9CA3AF"/>
+<rect x="100" y="140" width="380" height="280" fill="#4B5563"/>
+<g stroke="#6B7280" stroke-width="6"><line x1="100" y1="200" x2="480" y2="200"/><line x1="100" y1="260" x2="480" y2="260"/><line x1="100" y1="320" x2="480" y2="320"/><line x1="100" y1="380" x2="480" y2="380"/></g>
+<rect x="80" y="70" width="420" height="50" rx="8" fill="#B91C1C"/>
+<text x="290" y="106" font-family="Arial" font-size="32" font-weight="700" fill="#fff" text-anchor="middle">AUTO &amp; TIRE</text>
+<path d="M420 520 L470 420 Q490 380 540 375 L820 375 Q870 378 900 420 L960 470 L1040 485 Q1080 495 1085 540 L1085 575 L420 575 Z" fill="#2563EB"/>
+<path d="M505 425 Q520 395 550 393 L670 393 L670 470 L480 470 Z" fill="#BFDBFE"/>
+<path d="M690 393 L815 393 Q850 395 870 425 L915 470 L690 470 Z" fill="#BFDBFE"/>
+<rect x="420" y="515" width="665" height="12" fill="#1E40AF"/>
+<circle cx="555" cy="580" r="62" fill="#111827"/><circle cx="555" cy="580" r="30" fill="#D1D5DB"/>
+<circle cx="950" cy="580" r="62" fill="#111827"/><circle cx="950" cy="580" r="30" fill="#D1D5DB"/>
+<circle cx="200" cy="640" r="95" fill="#111827"/><circle cx="200" cy="640" r="50" fill="#9CA3AF"/><circle cx="200" cy="640" r="18" fill="#4B5563"/>
+<g stroke="#374151" stroke-width="8"><line x1="200" y1="545" x2="200" y2="590"/><line x1="200" y1="690" x2="200" y2="735"/><line x1="105" y1="640" x2="150" y2="640"/><line x1="250" y1="640" x2="295" y2="640"/></g>
+</svg>
