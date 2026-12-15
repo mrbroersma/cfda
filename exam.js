@@ -18,8 +18,8 @@ COURSE.exam = {
       tasks: [[16,"Data your client collects","🧠"],[17,"How AI could use the data","🔍"],[18,"Smart device pick","🤖"],[19,"Read the privacy policy","🔍"],[20,"Just because we can, should we?","🧠"]] },
     { n: 4, title: "Security and Privacy", goal: "Spot the scam, rank the risks, and recommend fixes with honest tradeoffs.", links: ["gem"],
       tasks: [[22,"Spot the scam","🧠"],[23,"Risk table","🧠"],[24,"Fixes and their tradeoffs","🔍"],[25,"Privacy vs. security","🧠"],[26,"AI-powered scams","🤖"]] },
-    { n: 5, title: "Recommendations and Reflection (short day)", goal: "Short day today: give your final advice, answer two copyright questions and look back. Do the slides in this order. Last 8 minutes: paper checkpoint.", links: [],
-      tasks: [[30,"Your top 3","🧠"],[28,"Use images the right way: answer ONLY the two written boxes (why not any Google image, and whether an AI logo can be copyrighted). Skip pasting an image and the credit today.","🧠"],[32,"Reflection","🧠"],[0,"Skip Slide 29 today. Add to the AI Log (Slide 31) only if you used AI.","✅"],[0,"Final check: scroll through your slides and fix any box you were supposed to do that still says \"Type here.\"","✅"],[0,"Your slides save by themselves. There is nothing to turn in.","✅"]] }
+    { n: 5, title: "Recommendations and Reflection (short day)", goal: "Short day today: give your final advice, use a picture the right way and look back. Do the slides in this order. Last 8 minutes: paper checkpoint.", links: [],
+      tasks: [[30,"Your top 3","🧠"],[28,"Use images the right way: don't search for a picture. Your client's picture and its credit are on the client card at the bottom of this page. Copy the picture onto Slide 28, fill in the Credit box, then answer the two written boxes.","🧠"],[32,"Reflection","🧠"],[0,"Skip Slide 29 today. Add to the AI Log (Slide 31) only if you used AI.","✅"],[0,"Final check: scroll through your slides and fix any box you were supposed to do that still says \"Type here.\"","✅"],[0,"Your slides save by themselves. There is nothing to turn in.","✅"]] }
   ],
   profile: [[0,"About the client","about"],[1,"AI wish","p:aiwish"],[2,"The new computer","computer"],[3,"Data they collect","ul:data"],[3,"Privacy policy to read","policy:policy"],[3,"Should we?","p:shouldwe"],[4,"Suspicious message","msg:phish"],[4,"Problems","ul:problems"],[4,"Privacy vs. security","p:pvs"],[5,"Image they need","p:image"]],
   clients: [
@@ -125,3 +125,6 @@ COURSE.exam = {
     }
   ]
 };
+
+// Day 5 pictures: exam-img.js adds each client's free-to-use picture and its credit under "Image they need".
+(function () { var s = document.createElement("script"); s.src = "exam-img.js"; document.head.appendChild(s); })();
