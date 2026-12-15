@@ -39,7 +39,7 @@
     return box;
   }
   function scan() {
-    if (!window.COURSE || !COURSE.exam) return;
+    if (typeof COURSE === "undefined" || !COURSE.exam) return;
     var nodes = document.querySelectorAll("p, div, li, span");
     COURSE.exam.clients.forEach(function (cl) {
       var info = IMG[cl.id]; if (!info) return;
